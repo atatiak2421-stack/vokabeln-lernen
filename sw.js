@@ -1,6 +1,6 @@
 /* Service Worker: speichert die App, damit sie auch offline startet.
    WICHTIG: Bei jedem Update der App die Versionsnummer erhöhen (z. B. 'v1.0.1'). */
-const VERSION = 'v1.0.0';
+const VERSION = 'v2.1.0';
 const CACHE = 'vokabeln-' + VERSION;
 const FILES = [
   './',

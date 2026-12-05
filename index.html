@@ -1,40 +1,53 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vokabeln</title>
 <meta name="description" content="Spanisch-Vokabeltrainer – jeden Tag ein paar Minuten.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e1013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#000000" id="themeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Vokabeln">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
+/* Farben: Orange/Rot. Standard ist Schwarz (augenschonend am Abend). */
 :root{
-  --bg:#ffffff; --fg:#15171b; --muted:#6b7280; --faint:#a0a6b0; --line:#e8eaee; --soft:#f3f4f7; --card:#ffffff;
-  --accent:#2563eb; --accent-fg:#ffffff;
-  --good:#15803d; --good-bg:#e6f5ea; --good-tint:rgba(22,163,74,.20);
-  --bad:#c81e1e; --bad-bg:#fdecec; --bad-tint:rgba(220,38,38,.18);
-  --dot-new:#c6cad2; --dot-learn:#f59e0b; --dot-ok:#16a34a;
-  --shadow:0 1px 2px rgba(16,24,40,.04), 0 14px 36px rgba(16,24,40,.08);
+  --grad:linear-gradient(135deg,#ff9a1f 0%,#ff6a1a 50%,#f0402b 100%); --accent-fg:#1a0800;
   --safe-t:env(safe-area-inset-top,0px); --safe-r:env(safe-area-inset-right,0px);
   --safe-b:env(safe-area-inset-bottom,0px); --safe-l:env(safe-area-inset-left,0px);
+  /* hell */
+  --bg:#ffffff; --fg:#17120f; --muted:#6f6560; --faint:#a59b95; --line:#ece6e2; --soft:#f6f2ef; --card:#ffffff;
+  --accent:#e2550c;
+  --good:#15803d; --good-bg:#e6f5ea; --good-tint:rgba(22,163,74,.20);
+  --bad:#c81e1e; --bad-bg:#fdecec; --bad-tint:rgba(220,38,38,.18);
+  --dot-new:#cfc7c2; --dot-learn:#f97316; --dot-ok:#16a34a;
+  --shadow:0 1px 2px rgba(40,20,10,.05), 0 14px 36px rgba(40,20,10,.09);
+  color-scheme:light;
+}
+:root[data-theme=dark]{
+  --bg:#000000; --fg:#f4f1ee; --muted:#a39a94; --faint:#6c6560; --line:#26211e; --soft:#151210; --card:#0e0c0b;
+  --accent:#ff7a1a;
+  --good:#4ade80; --good-bg:rgba(74,222,128,.12); --good-tint:rgba(74,222,128,.15);
+  --bad:#ff6b5a; --bad-bg:rgba(255,90,70,.13); --bad-tint:rgba(255,90,70,.16);
+  --dot-new:#4a4440; --dot-learn:#ff8a1f; --dot-ok:#4ade80;
+  --shadow:0 0 0 1px rgba(255,140,60,.04), 0 14px 36px rgba(0,0,0,.6);
+  color-scheme:dark;
 }
 @media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0e1013; --fg:#eef0f3; --muted:#9aa2ad; --faint:#666e7a; --line:#252a31; --soft:#1a1e24; --card:#171a1f;
-    --accent:#4d7cff; --accent-fg:#ffffff;
-    --good:#4ade80; --good-bg:rgba(74,222,128,.13); --good-tint:rgba(74,222,128,.16);
-    --bad:#f87171; --bad-bg:rgba(248,113,113,.13); --bad-tint:rgba(248,113,113,.16);
-    --dot-new:#4a515b; --dot-learn:#fbbf24; --dot-ok:#4ade80;
-    --shadow:0 14px 36px rgba(0,0,0,.45);
+  :root[data-theme=auto]{
+    --bg:#000000; --fg:#f4f1ee; --muted:#a39a94; --faint:#6c6560; --line:#26211e; --soft:#151210; --card:#0e0c0b;
+    --accent:#ff7a1a;
+    --good:#4ade80; --good-bg:rgba(74,222,128,.12); --good-tint:rgba(74,222,128,.15);
+    --bad:#ff6b5a; --bad-bg:rgba(255,90,70,.13); --bad-tint:rgba(255,90,70,.16);
+    --dot-new:#4a4440; --dot-learn:#ff8a1f; --dot-ok:#4ade80;
+    --shadow:0 0 0 1px rgba(255,140,60,.04), 0 14px 36px rgba(0,0,0,.6);
+    color-scheme:dark;
   }
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -42,23 +55,17 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
 body{font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   -webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit;color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
-input,textarea{font-size:17px}
+input,textarea,select{font-size:17px}
 :focus{outline:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 [hidden]{display:none!important}
 
 #app{position:fixed;inset:0;display:flex;flex-direction:column;
   padding:var(--safe-t) var(--safe-r) 0 var(--safe-l)}
-#top{flex:none;padding:12px 20px 6px}
-.top-row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--muted)}
-#dayLabel{font-weight:650;color:var(--fg);font-size:16px}
-#progLabel{font-variant-numeric:tabular-nums}
-.bar{height:4px;background:var(--soft);border-radius:2px;margin-top:8px;overflow:hidden}
-#barFill{height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .5s ease}
 main{flex:1;min-height:0;position:relative}
-.view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:10px 20px 28px}
+.view{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 20px 28px}
 .view.full{overflow:hidden;display:flex;flex-direction:column;padding-bottom:10px}
 .wrap{max-width:560px;margin:0 auto}
 
@@ -69,10 +76,24 @@ main{flex:1;min-height:0;position:relative}
 #tabs svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #tabs button[aria-current=page]{color:var(--accent)}
 
+/* Obere Zeile */
+.lbar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;max-width:560px;width:100%;margin:0 auto}
+.lbar-l,.lbar-r{display:flex;align-items:center;gap:4px;min-width:0}
+.lbar-r{margin-left:auto}
+.ttl{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.2;overflow-wrap:anywhere}
+.today{font-size:14px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 4px}
+.today b{color:var(--fg);font-weight:650}
+.remain{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.iconbtn{width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--fg);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
+.iconbtn:active{background:var(--soft)}
+.iconbtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn.boxed{background:var(--soft)}
+.back{display:inline-flex;align-items:center;gap:2px;margin-left:-6px}
+.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
 /* Karten-Spieler */
 .player{display:flex;flex-direction:column;height:100%;max-width:560px;width:100%;margin:0 auto}
-.meta{flex:none;display:flex;justify-content:space-between;align-items:center;min-height:36px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
-.stage{flex:1;min-height:0;position:relative;perspective:1400px;-webkit-perspective:1400px;margin:4px 0 16px}
+.stage{flex:1;min-height:0;position:relative;perspective:1400px;-webkit-perspective:1400px;margin:2px 0 16px}
 .card{position:absolute;inset:0;max-height:740px;margin:auto;touch-action:none;user-select:none;-webkit-user-select:none;
   -webkit-touch-callout:none;cursor:pointer;--g:0;--r:0;will-change:transform}
 .card .inner{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;
@@ -95,51 +116,45 @@ main{flex:1;min-height:0;position:relative}
 .word.s1{font-size:clamp(34px,10vw,54px)} .word.s2{font-size:clamp(28px,7.5vw,40px)}
 .word.s3{font-size:clamp(22px,6vw,30px)} .word.s4{font-size:20px;line-height:1.3}
 .sub{position:relative;color:var(--muted);font-size:17px;margin-bottom:14px;overflow-wrap:anywhere;max-width:100%}
-.fb{position:relative;margin-top:16px;font-size:16px;font-weight:600;min-height:1px;overflow-wrap:anywhere}
-.fb.ok{color:var(--good)} .fb.ko{color:var(--bad)}
 .controls{flex:none;display:flex;gap:12px;min-height:56px}
-.typerow{display:flex;gap:10px;width:100%}
-.answer{flex:1;min-width:0;min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--soft);padding:0 16px;font-size:18px}
-.answer:focus{border-color:var(--accent)}
-.player.typing .stage{flex:none;height:clamp(150px,30vh,300px);height:clamp(150px,30svh,300px);margin-bottom:14px}
-.player.typing .spacer{flex:1}
 
 /* Buttons */
 .btn{min-height:56px;border-radius:16px;border:0;font-size:17px;font-weight:600;padding:0 18px;flex:1;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--soft);color:var(--fg)}
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--soft);color:var(--fg);text-align:center}
 .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.btn.primary{background:var(--accent);color:var(--accent-fg)}
+.btn.primary{background:var(--grad);color:var(--accent-fg);font-weight:700}
 .btn.good{background:var(--good-bg);color:var(--good)}
 .btn.bad{background:var(--bad-bg);color:var(--bad)}
 .btn.danger{background:var(--bad);color:#fff}
-.btn.go{flex:none;min-width:104px}
-.controls .btn{white-space:nowrap;padding:0 10px;gap:6px;min-width:0}
-@media (max-width:359px){.controls .btn svg{display:none}}
+.btn.redtext{color:var(--bad)}
 .btn.wide{display:flex;width:100%;margin-top:12px}
 .btn:disabled{opacity:.4;cursor:default}
 .btn:active:not(:disabled){transform:scale(.985)}
-.link{background:none;border:0;color:var(--accent);font-size:15px;min-height:44px;padding:0 4px;font-weight:500}
+.controls .btn{white-space:nowrap;padding:0 10px;gap:6px;min-width:0}
+@media (max-width:359px){.controls .btn svg{display:none}}
+.link{background:none;border:0;color:var(--accent);font-size:16px;min-height:44px;padding:0 6px;font-weight:500}
 .row2{display:flex;gap:10px;margin-top:12px}
 .row2 .btn{margin:0}
 
 /* Texte */
 h2.h{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:30px 0 10px}
-h2.h:first-child{margin-top:12px}
 h3.sec{font-size:15px;font-weight:600;color:var(--muted);margin:26px 0 4px}
 .help{color:var(--muted);font-size:15px;margin:8px 0 12px}
 .small{font-size:14px}
 .muted{color:var(--muted)}
 .center{text-align:center}
 .msg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:15px;margin:14px 0 0}
-.msg b{font-weight:650}
+.err{color:var(--bad);font-size:15px;margin:10px 0 0}
+.flabel{font-size:15px;font-weight:600;margin:18px 0 8px}
 
 /* Ergebnis / Fertig */
-.done{max-width:560px;margin:0 auto;padding:10px 0 20px}
-.score{font-size:64px;font-weight:700;letter-spacing:-.03em;text-align:center;margin-top:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+.score{font-size:64px;font-weight:700;letter-spacing:-.03em;text-align:center;margin-top:12px;line-height:1.1;font-variant-numeric:tabular-nums}
 .score-sub{text-align:center;color:var(--muted);margin:4px 0 6px}
-.finish{text-align:center;font-size:19px;margin:34px 8px 10px;line-height:1.4}
+.finish{text-align:center;font-size:19px;margin:26px 8px 10px;line-height:1.4}
 .finish small{display:block;font-size:15px;color:var(--muted);margin-top:6px}
-.note{text-align:center;color:var(--muted);font-size:15px;margin:6px 0 0}
+.pool{display:flex;justify-content:center;gap:22px;margin:22px 0 4px;text-align:center}
+.pool div{display:flex;flex-direction:column;font-size:13px;color:var(--muted)}
+.pool b{font-size:26px;color:var(--fg);font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
 .empty{max-width:420px;margin:0 auto;text-align:center;padding-top:16vh}
 .empty .big{font-size:56px;line-height:1;margin-bottom:14px}
 .empty h1{font-size:24px;margin:0 0 8px}
@@ -150,40 +165,59 @@ h3.sec{font-size:15px;font-weight:600;color:var(--muted);margin:26px 0 4px}
 .remind{margin-top:30px;background:var(--soft);border-radius:18px;padding:16px}
 .remind p{margin:0;font-size:15px}
 
-/* Vokabeln */
+/* Auswahl */
 .seg{display:flex;background:var(--soft);border-radius:14px;padding:3px;gap:3px}
-.seg button{flex:1;min-height:44px;border:0;background:none;border-radius:11px;font-size:15px;color:var(--muted)}
+.seg button{flex:1;min-height:44px;border:0;background:none;border-radius:11px;font-size:15px;color:var(--muted);padding:0 6px}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--fg);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font-size:15px;max-width:100%;overflow-wrap:anywhere}
+.chip[aria-pressed=true]{border-color:transparent;background:var(--grad);color:var(--accent-fg);font-weight:700}
+
+/* Abschreiben */
+.sheetlist{list-style:none;margin:16px 0 0;padding:0}
+.sheetlist li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sheetlist .n{width:1.8em;flex:none;text-align:right;color:var(--faint);font-variant-numeric:tabular-nums;font-size:14px}
+.sheetlist .qa{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.sheetlist .q{font-weight:600;font-size:18px}
+.sheetlist .a{color:var(--accent);font-size:17px;margin-top:2px}
+
+/* Vokabeln */
 textarea{width:100%;border:1.5px solid var(--line);background:var(--soft);border-radius:16px;padding:14px;resize:vertical;
   line-height:1.5;min-height:220px;display:block}
 textarea:focus,.tf:focus{border-color:var(--accent)}
 .tf{width:100%;min-height:50px;border:1.5px solid var(--line);background:var(--soft);border-radius:14px;padding:0 14px}
-.search{margin:16px 0 6px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:12px 0 4px}
+select.tf{-webkit-appearance:none;appearance:none;padding-right:30px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.search{margin:8px 0 10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin:10px 0 4px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--dot-new)}
 .dot.learn{background:var(--dot-learn)} .dot.ok{background:var(--dot-ok)}
+.frow{display:flex;align-items:center;gap:12px;width:100%;min-height:68px;padding:12px 10px 12px 16px;background:var(--soft);border:0;border-radius:16px;text-align:left;margin-bottom:8px}
+.frow .ftxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.frow .fname{font-weight:650;font-size:17px;overflow-wrap:anywhere}
+.frow .fmeta{font-size:13px;color:var(--muted)}
+.frow.loose .fname{font-style:italic;color:var(--muted)}
+.frow > svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--faint);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mini{display:flex;height:4px;border-radius:2px;overflow:hidden;background:var(--line);margin-top:6px}
+.mini i{display:block;height:100%}
+.mini .ok{background:var(--dot-ok)} .mini .learn{background:var(--dot-learn)}
 .vrow{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:9px 2px;background:none;border:0;
-  border-bottom:1px solid var(--line);text-align:left;content-visibility:auto;contain-intrinsic-size:auto 54px}
+  border-bottom:1px solid var(--line);text-align:left}
 .vrow .num{width:2.6em;flex:none;text-align:right;color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums}
 .vrow .txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .vrow .es{font-weight:600;overflow-wrap:anywhere}
 .vrow .de{color:var(--muted);font-size:15px;overflow-wrap:anywhere}
+.vrow .fo{color:var(--faint);font-size:13px}
 .vedit{padding:12px 0 16px;border-bottom:1px solid var(--line)}
 .vedit label{display:block;font-size:13px;color:var(--muted);margin:8px 0 4px}
 .vedit .row2 .btn{min-height:48px;font-size:16px}
-.danger-zone{margin-top:30px}
+.danger-zone{margin-top:34px}
 .confirm{background:var(--bad-bg);border-radius:18px;padding:16px;margin-top:12px}
 .confirm p{margin:0;color:var(--fg);font-size:15px}
-
-/* Test */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
-.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:none;font-size:15px}
-.chip[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:600}
-.range{display:flex;gap:12px}
-.range label{flex:1;font-size:13px;color:var(--muted)}
-.range .tf{margin-top:4px;color:var(--fg);font-variant-numeric:tabular-nums}
-.flabel{font-size:15px;font-weight:600;margin:20px 0 8px}
+.boxform{background:var(--soft);border-radius:18px;padding:14px;margin-top:12px}
+.boxform .tf{background:var(--bg)}
 
 /* Einstellungen */
 .opts{border-radius:16px;overflow:hidden;background:var(--soft)}
@@ -193,16 +227,8 @@ textarea:focus,.tf:focus{border-color:var(--accent)}
 .opt svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
 .opt[aria-pressed=true] svg{visibility:visible}
 .opt[aria-pressed=true]{font-weight:600}
-.swrow{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;padding:0 16px;background:var(--soft);cursor:pointer}
-.swrow:first-of-type{border-radius:16px 16px 0 0;border-bottom:1px solid var(--line)}
-.swrow:last-of-type{border-radius:0 0 16px 16px}
-.switch{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:16px;background:var(--line);position:relative;flex:none;margin:0;cursor:pointer;transition:background .2s}
-.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
-.switch:checked{background:var(--dot-ok)}
-.switch:checked::after{transform:translateX(20px)}
 .preview{background:var(--soft);border-radius:16px;padding:16px;margin-top:12px}
 .preview b{font-size:19px}
-.err{color:var(--bad);font-size:15px;margin:10px 0 0}
 .manual textarea{min-height:120px;font-size:13px;font-family:ui-monospace,Menlo,monospace}
 
 /* Toast */
@@ -218,10 +244,6 @@ textarea:focus,.tf:focus{border-color:var(--accent)}
 </head>
 <body>
 <div id="app">
-  <header id="top">
-    <div class="top-row"><span id="dayLabel">Tag 0</span><span id="progLabel">0 / 0</span></div>
-    <div class="bar" role="progressbar" aria-label="Gelernt" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" id="bar"><div id="barFill"></div></div>
-  </header>
   <main>
     <section class="view" id="v-learn" aria-label="Lernen"></section>
     <section class="view" id="v-test" aria-label="Test" hidden></section>
@@ -231,7 +253,7 @@ textarea:focus,.tf:focus{border-color:var(--accent)}
   <nav id="tabs" aria-label="Navigation">
     <button type="button" data-tab="learn" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/></svg>Lernen</button>
     <button type="button" data-tab="test"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.4"/></svg>Test</button>
-    <button type="button" data-tab="vocab"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/></svg>Vokabeln</button>
+    <button type="button" data-tab="vocab"><svg viewBox="0 0 24 24"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>Vokabeln</button>
     <button type="button" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/></svg>Einstellungen</button>
   </nav>
 </div>
@@ -243,10 +265,10 @@ textarea:focus,.tf:focus{border-color:var(--accent)}
 const Core = (() => {
   'use strict';
   const INTERVALS = [0, 1, 2, 4, 8, 16, 45]; // Tage bis zur nächsten Wiederholung je Stufe
-  const MAX_STAGE = 6, MASTERED = 4;
-  const NEW_OPTIONS = [5, 10, 15, 20];
+  const MAX_STAGE = 6, MASTERED = 4, ROUND = 10, SHEET = 20;
   const DIRECTIONS = ['es-de', 'de-es', 'mixed'];
-  const KINDS = ['daily', 'practice', 'test'];
+  const THEMES = ['dark', 'light', 'auto'];
+  const KINDS = ['learn', 'practice', 'test'];
   const isInt = x => Number.isInteger(x);
 
   // Kalendertag nach lokaler Zeit als ganze Zahl (sommerzeit-sicher)
@@ -255,29 +277,34 @@ const Core = (() => {
 
   function defaultState() {
     return {
-      app: 'vokabeln', v: 1, rev: 0, nextId: 1, cards: [],
-      stats: { days: 0, lastDay: null },
-      settings: { newPerDay: 10, direction: 'es-de', typeDaily: false, typeTest: false },
+      app: 'vokabeln', v: 2, rev: 0, nextId: 1, nextFolderId: 1, folders: [], cards: [],
+      stats: { days: 0, lastDay: null, todayDay: null, todayCount: 0 },
+      settings: { direction: 'es-de', theme: 'dark', selLearn: [], selTest: [] },
       backup: { lastAt: null, atDays: 0, remindedAt: 0 },
-      session: null, test: null, lastResult: null, testResult: null
+      session: null, test: null, testResult: null, sheet: null
     };
   }
 
   const collapse = s => String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
   const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '');
   const pairKey = (es, de) => collapse(es).toLowerCase() + '\u0001' + collapse(de).toLowerCase();
+  function shuffle(arr, rnd = Math.random) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
 
   // ---------- Einfügen ----------
   const SEPARATORS = [';', '\t', '=', '—', '–', ' - ', '-'];
   function cleanSide(s) {
     let t = collapse(s);
-    t = t.replace(/^["“„']+|["”“']+$/g, '').trim();   // umschließende Anführungszeichen
-    t = t.replace(/^[;,]+|[;,]+$/g, '').trim();         // übrig gebliebene Trenner am Rand
+    t = t.replace(/^["“„']+|["”“']+$/g, '').trim();
+    t = t.replace(/^[;,]+|[;,]+$/g, '').trim();
     return collapse(t);
   }
   function splitLine(line) {
     let s = String(line).replace(/﻿/g, '').replace(/ /g, ' ');
-    s = s.replace(/^\s*(?:[•·▪◦*]\s*|\d{1,4}[.)]\s+|[-–—]\s+)/, ''); // Aufzählungszeichen / Nummern
+    s = s.replace(/^\s*(?:[•·▪◦*]\s*|\d{1,4}[.)]\s+|[-–—]\s+)/, '');
     for (const sep of SEPARATORS) {
       const i = s.indexOf(sep);
       if (i === -1) continue;
@@ -302,35 +329,105 @@ const Core = (() => {
     }
     return { added, dup, bad };
   }
-  function addCards(state, items) {
+  function addCards(state, items, f) {
+    const fid = isInt(f) && state.folders.some(x => x.id === f) ? f : null;
     for (const it of items) {
-      state.cards.push({ id: state.nextId++, es: it.es, de: it.de, stage: 0, due: null, intro: null, learned: false });
+      state.cards.push({ id: state.nextId++, es: it.es, de: it.de, stage: 0, due: null, intro: null, learned: false, f: fid });
     }
   }
 
-  // ---------- Tägliche Einheit ----------
-  function buildDaily(state, today) {
-    const limit = state.settings.newPerDay;
-    let introToday = 0;
-    const due = [];
-    for (const c of state.cards) {
-      if (c.intro === today) introToday++;
-      if (c.intro !== null && c.due <= today) due.push(c.id);
+  // ---------- Ordner ----------
+  const folderKey = c => c.f || 0;                     // 0 = ohne Ordner
+  const inSel = (c, sel) => !sel || !sel.length || sel.includes(c.f || 0);
+  function checkName(state, name, exceptId) {
+    const n = collapse(name).slice(0, 60);
+    if (!n) return { error: 'Bitte gib einen Namen ein.' };
+    if (state.folders.some(f => f.id !== exceptId && f.name.toLowerCase() === n.toLowerCase())) return { error: 'Einen Ordner mit diesem Namen gibt es schon.' };
+    return { name: n };
+  }
+  function addFolder(state, name) {
+    const r = checkName(state, name, null);
+    if (r.error) return r;
+    const folder = { id: state.nextFolderId++, name: r.name };
+    state.folders.push(folder);
+    return { folder };
+  }
+  function renameFolder(state, id, name) {
+    const f = state.folders.find(x => x.id === id);
+    if (!f) return { error: 'Ordner nicht gefunden.' };
+    const r = checkName(state, name, id);
+    if (r.error) return r;
+    f.name = r.name;
+    return { folder: f };
+  }
+  function cleanupRefs(state) {
+    const ids = new Set(state.cards.map(c => c.id));
+    const keys = new Set([0, ...state.folders.map(f => f.id)]);
+    state.settings.selLearn = state.settings.selLearn.filter(k => keys.has(k));
+    state.settings.selTest = state.settings.selTest.filter(k => keys.has(k));
+    for (const k of ['session', 'test']) {
+      const s = state[k];
+      if (s) { s.queue = s.queue.filter(id => ids.has(id)); s.order = s.order.filter(id => ids.has(id)); }
     }
-    let need = Math.max(0, limit - introToday);
-    const fresh = [];
+    if (state.sheet) state.sheet.ids = state.sheet.ids.filter(id => ids.has(id));
+    if (state.testResult) state.testResult.wrong = state.testResult.wrong.filter(id => ids.has(id));
+  }
+  function deleteFolder(state, id) {
+    if (!state.folders.some(f => f.id === id)) return 0;
+    const before = state.cards.length;
+    state.cards = state.cards.filter(c => c.f !== id);
+    state.folders = state.folders.filter(f => f.id !== id);
+    cleanupRefs(state);
+    return before - state.cards.length;
+  }
+  function moveAll(state, fromKey, toId) {
+    if (!state.folders.some(f => f.id === toId)) return 0;
+    let n = 0;
+    for (const c of state.cards) if (folderKey(c) === fromKey) { c.f = toId; n++; }
+    return n;
+  }
+
+  // ---------- Lernen ----------
+  function poolInfo(state, sel, today) {
+    const r = { total: 0, due: 0, fresh: 0, seen: 0, learned: 0 };
     for (const c of state.cards) {
-      if (need <= 0) break;
-      if (c.intro === null) { fresh.push(c.id); need--; }
+      if (!inSel(c, sel)) continue;
+      r.total++;
+      if (c.intro === null) r.fresh++;
+      else { r.seen++; if (c.due <= today) r.due++; }
+      if (c.learned) r.learned++;
     }
-    return due.concat(fresh);
+    return r;
+  }
+  // Eine Runde: zuerst fällige Wiederholungen, dann neue – beides zufällig, am Ende durchgemischt
+  function buildRound(state, sel, today, size = ROUND, rnd = Math.random) {
+    const due = [], fresh = [];
+    for (const c of state.cards) {
+      if (!inSel(c, sel)) continue;
+      if (c.intro === null) fresh.push(c.id);
+      else if (c.due <= today) due.push(c.id);
+    }
+    const pick = shuffle(due, rnd).slice(0, size);
+    if (pick.length < size) pick.push(...shuffle(fresh, rnd).slice(0, size - pick.length));
+    return shuffle(pick, rnd);
+  }
+  function practiceRound(state, sel, size = ROUND, rnd = Math.random) {
+    return shuffle(state.cards.filter(c => inSel(c, sel) && c.intro !== null).map(c => c.id), rnd).slice(0, size);
+  }
+  function dueBy(state, sel, day) {
+    let n = 0;
+    for (const c of state.cards) if (inSel(c, sel) && c.intro !== null && c.due <= day) n++;
+    return n;
+  }
+  function nextDue(state, sel, today) {
+    let best = null;
+    for (const c of state.cards) if (inSel(c, sel) && c.intro !== null && c.due > today && (best === null || c.due < best)) best = c.due;
+    return best;
   }
   function newSession(kind, ids, today) {
     return { kind, day: today, queue: ids.slice(), order: ids.slice(), results: {}, dir: {} };
   }
-  function markDay(state, today) {
-    if (state.stats.lastDay !== today) { state.stats.days++; state.stats.lastDay = today; }
-  }
+  const doneToday = (state, today) => state.stats.todayDay === today ? state.stats.todayCount : 0;
   // Antwort auf die aktuelle Karte (queue[0]) verbuchen
   function answer(state, session, correct, today) {
     if (!session || !session.queue.length) return null;
@@ -338,7 +435,7 @@ const Core = (() => {
     const card = state.cards.find(c => c.id === id);
     if (!card) return null;
     const first = !(id in session.results);
-    if (session.kind === 'daily') {
+    if (session.kind === 'learn') {
       if (first) {
         if (card.intro === null) card.intro = today;
         if (correct) {
@@ -348,6 +445,8 @@ const Core = (() => {
         } else {
           card.stage = 1; card.due = today + 1;
         }
+        if (state.stats.todayDay !== today) { state.stats.todayDay = today; state.stats.todayCount = 0; }
+        state.stats.todayCount++;
       } else if (correct) {
         card.stage = 1; card.due = today + 1; card.learned = true;
       }
@@ -355,12 +454,12 @@ const Core = (() => {
       if (!correct) {
         card.stage = 1; card.due = today + 1;
         const d = state.session;
-        if (d && d.kind === 'daily' && !(id in d.results)) d.queue = d.queue.filter(x => x !== id);
+        if (d && d.kind === 'learn' && !(id in d.results)) { d.queue = d.queue.filter(x => x !== id); d.order = d.order.filter(x => x !== id); }
       }
     }
     if (first) session.results[id] = correct ? 'r' : 'w';
     if (!correct && session.kind !== 'test') session.queue.splice(Math.min(3, session.queue.length), 0, id);
-    markDay(state, today);
+    if (state.stats.lastDay !== today) { state.stats.days++; state.stats.lastDay = today; }
     return { id, first, card };
   }
   function summary(session) {
@@ -371,88 +470,19 @@ const Core = (() => {
       wrong: answeredIds.filter(id => session.results[id] === 'w')
     };
   }
-  function tomorrowCount(state, today) {
-    let due = 0, fresh = 0;
-    for (const c of state.cards) {
-      if (c.intro === null) fresh++;
-      else if (c.due <= today + 1) due++;
-    }
-    return due + Math.min(state.settings.newPerDay, fresh);
-  }
-  function nextDue(state, today) {
-    let best = null;
-    for (const c of state.cards) if (c.intro !== null && c.due > today + 1 && (best === null || c.due < best)) best = c.due;
-    return best;
-  }
   const status = c => c.intro === null ? 'new' : (c.stage >= MASTERED ? 'ok' : 'learn');
-  function counts(state) {
-    const r = { total: state.cards.length, learned: 0, new: 0, learn: 0, ok: 0 };
-    for (const c of state.cards) { if (c.learned) r.learned++; r[status(c)]++; }
+  function counts(state, key) {
+    const r = { total: 0, learned: 0, new: 0, learn: 0, ok: 0 };
+    for (const c of state.cards) {
+      if (key !== undefined && folderKey(c) !== key) continue;
+      r.total++; if (c.learned) r.learned++; r[status(c)]++;
+    }
     return r;
   }
 
-  // ---------- Test ----------
-  function testPool(state, from, to) {
-    return state.cards.slice(Math.max(0, from - 1), Math.max(0, to)).filter(c => c.learned).map(c => c.id);
-  }
-  function shuffle(arr, rnd = Math.random) {
-    const a = arr.slice();
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    return a;
-  }
-
-  // ---------- Tippmodus ----------
-  const ARTICLES = new Set(['el', 'la', 'los', 'las', 'un', 'una', 'unos', 'unas', 'lo']);
-  const canon = s => String(s).normalize('NFC').toLowerCase().replace(/[\s¿?¡!.,;:"'«»“”„‚‘’()\[\]…·\-–—_/]/g, '');
-  function variants(solution) {
-    const full = collapse(solution);
-    const parts = full.split(/[\/,;]/).map(collapse).filter(Boolean);
-    const out = [];
-    for (let i = 0; i < parts.length; i++) {
-      const p = parts[i], low = p.toLowerCase();
-      if (ARTICLES.has(low) && i + 1 < parts.length) {          // "el/la estudiante"
-        const m = parts[i + 1].match(/^(el|la|los|las|un|una|unos|unas|lo)\s+(.+)$/i);
-        out.push({ text: p + ' ' + (m ? m[2] : parts[i + 1]), display: full });
-        continue;
-      }
-      if (i > 0 && /^(a|as|na|ra)$/i.test(p)) {                 // "simpático/a", "profesor/a"
-        const prev = parts[i - 1];
-        let w;
-        if (/o$/i.test(prev) && /^a$/i.test(p)) w = prev.slice(0, -1) + p;
-        else if (/os$/i.test(prev) && /^as$/i.test(p)) w = prev.slice(0, -2) + p;
-        else w = prev + p;
-        out.push({ text: w, display: full });
-        const m = w.match(/^el\s+(.+)$/i);
-        if (m) out.push({ text: 'la ' + m[1], display: full });
-        continue;
-      }
-      out.push({ text: p, display: p });
-    }
-    out.push({ text: full, display: full });
-    const extra = [];
-    for (const v of out) {
-      if (/[(\[]/.test(v.text)) extra.push({ text: v.text.replace(/\([^)]*\)|\[[^\]]*\]/g, ' '), display: v.display });
-    }
-    return out.concat(extra);
-  }
-  function checkAnswer(input, solution) {
-    const a = canon(input);
-    if (!a) return { ok: false, accent: false, match: collapse(solution) };
-    const fa = fold(a);
-    let accentMatch = null;
-    for (const v of variants(solution)) {
-      const c = canon(v.text);
-      if (!c) continue;
-      if (c === a) return { ok: true, accent: false, match: v.display };
-      if (!accentMatch && fold(c) === fa) accentMatch = v;
-    }
-    if (accentMatch) return { ok: true, accent: true, match: accentMatch.display };
-    for (const v of variants(solution)) {           // nur der Artikel fehlt → falsch, aber mit Hinweis
-      const m = collapse(v.text).match(/^(el|la|los|las|un|una|unos|unas|lo)\s+(.+)$/i);
-      if (m && fold(canon(m[2])) === fa) return { ok: false, accent: false, article: true, match: v.display };
-    }
-    return { ok: false, accent: false, match: collapse(solution) };
-  }
+  // ---------- Test & Abschreiben ----------
+  const testPool = (state, sel) => state.cards.filter(c => inSel(c, sel) && c.learned).map(c => c.id);
+  const makeSheet = (state, sel, n = SHEET, rnd = Math.random) => shuffle(state.cards.filter(c => inSel(c, sel)).map(c => c.id), rnd).slice(0, n);
 
   // ---------- Laden / Prüfen ----------
   function cleanCard(raw) {
@@ -465,20 +495,36 @@ const Core = (() => {
     let learned = raw.learned === true || raw.learned === 1;
     if (intro === null) { stage = 0; due = null; learned = false; }
     else { if (stage < 1) stage = 1; if (due === null) due = intro + 1; }
-    return { es, de, stage, due, intro, learned };
+    return { es, de, stage, due, intro, learned, f: isInt(raw.f) && raw.f > 0 ? raw.f : null };
   }
-  function cleanSettings(s, d) {
+  function cleanFolders(list) {
+    const out = [], used = new Set(), names = new Set();
+    for (const raw of Array.isArray(list) ? list : []) {
+      const id = Array.isArray(raw) ? raw[0] : raw && raw.id;
+      const name = collapse(Array.isArray(raw) ? raw[1] : raw && raw.name).slice(0, 60);
+      if (!isInt(id) || id < 1 || used.has(id) || !name || names.has(name.toLowerCase())) continue;
+      used.add(id); names.add(name.toLowerCase());
+      out.push({ id, name });
+    }
+    return out;
+  }
+  const keyList = (a, keys) => Array.isArray(a) ? [...new Set(a.filter(k => isInt(k) && keys.has(k)))] : [];
+  function cleanSettings(s, keys) {
     s = s && typeof s === 'object' ? s : {};
     return {
-      newPerDay: NEW_OPTIONS.includes(s.newPerDay) ? s.newPerDay : d.newPerDay,
-      direction: DIRECTIONS.includes(s.direction) ? s.direction : d.direction,
-      typeDaily: s.typeDaily === true,
-      typeTest: s.typeTest === true
+      direction: DIRECTIONS.includes(s.direction) ? s.direction : 'es-de',
+      theme: THEMES.includes(s.theme) ? s.theme : 'dark',
+      selLearn: keyList(s.selLearn, keys),
+      selTest: keyList(s.selTest, keys)
     };
   }
   function cleanStats(s) {
     s = s && typeof s === 'object' ? s : {};
-    return { days: isInt(s.days) && s.days >= 0 ? s.days : 0, lastDay: isInt(s.lastDay) ? s.lastDay : null };
+    const todayDay = isInt(s.todayDay) ? s.todayDay : null;
+    return {
+      days: isInt(s.days) && s.days >= 0 ? s.days : 0, lastDay: isInt(s.lastDay) ? s.lastDay : null,
+      todayDay, todayCount: todayDay !== null && isInt(s.todayCount) && s.todayCount >= 0 ? s.todayCount : 0
+    };
   }
   function cleanBackupInfo(b) {
     b = b && typeof b === 'object' ? b : {};
@@ -488,56 +534,71 @@ const Core = (() => {
       remindedAt: isInt(b.remindedAt) && b.remindedAt >= 0 ? b.remindedAt : 0
     };
   }
-  const idList = (a, ids) => Array.isArray(a) ? a.filter(x => isInt(x) && ids.has(x)) : [];
+  const idList = (a, ids) => Array.isArray(a) ? [...new Set(a.filter(x => isInt(x) && ids.has(x)))] : [];
   function cleanSession(s, ids) {
-    if (!s || typeof s !== 'object' || !KINDS.includes(s.kind) || !isInt(s.day)) return null;
+    if (!s || typeof s !== 'object' || !isInt(s.day)) return null;
+    const kind = s.kind === 'daily' ? 'learn' : s.kind;
+    if (!KINDS.includes(kind)) return null;
     const results = {}, dir = {};
     if (s.results && typeof s.results === 'object') for (const k in s.results) if (ids.has(+k) && (s.results[k] === 'r' || s.results[k] === 'w')) results[+k] = s.results[k];
     if (s.dir && typeof s.dir === 'object') for (const k in s.dir) if (ids.has(+k) && (s.dir[k] === 'es' || s.dir[k] === 'de')) dir[+k] = s.dir[k];
-    const queue = [...new Set(idList(s.queue, ids))];
-    const order = [...new Set(idList(s.order, ids))];
+    const queue = idList(s.queue, ids);
+    const order = idList(s.order, ids);
     for (const id of queue) if (!order.includes(id)) order.push(id);
-    return { kind: s.kind, day: s.day, queue, order, results, dir };
+    return { kind, day: s.day, queue, order, results, dir };
   }
-  function normalize(obj) {
+  // fertigen Zustand aus Karten + Ordnern bauen (für Laden und Backup)
+  function assemble(obj, rawCards, keepIds) {
     const st = defaultState();
-    if (!obj || typeof obj !== 'object') return st;
-    const used = new Set();
+    st.folders = cleanFolders(obj.folders);
+    const fids = new Set(st.folders.map(f => f.id));
+    st.nextFolderId = Math.max(isInt(obj.nextFolderId) ? obj.nextFolderId : 1, ...st.folders.map(f => f.id + 1));
+    const used = new Set(), pending = [];
     let maxId = 0;
-    const pending = [];
-    for (const raw of Array.isArray(obj.cards) ? obj.cards : []) {
+    for (const raw of rawCards) {
       const c = cleanCard(raw);
       if (!c) continue;
-      if (isInt(raw.id) && raw.id > 0 && !used.has(raw.id)) { c.id = raw.id; used.add(c.id); maxId = Math.max(maxId, c.id); }
+      if (c.f !== null && !fids.has(c.f)) c.f = null;
+      if (keepIds && isInt(raw.id) && raw.id > 0 && !used.has(raw.id)) { c.id = raw.id; used.add(c.id); maxId = Math.max(maxId, c.id); }
       else { c.id = null; pending.push(c); }
       st.cards.push(c);
     }
-    st.nextId = Math.max(isInt(obj.nextId) ? obj.nextId : 1, maxId + 1);
+    st.nextId = Math.max(keepIds && isInt(obj.nextId) ? obj.nextId : 1, maxId + 1);
     for (const c of pending) c.id = st.nextId++;
+    const keys = new Set([0, ...fids]);
+    st.stats = cleanStats(obj.stats);
+    st.settings = cleanSettings(obj.settings, keys);
+    st.backup = cleanBackupInfo(obj.backup);
+    return st;
+  }
+  function normalize(obj) {
+    if (!obj || typeof obj !== 'object') return defaultState();
+    const st = assemble(obj, Array.isArray(obj.cards) ? obj.cards : [], true);
     const ids = new Set(st.cards.map(c => c.id));
     st.rev = isInt(obj.rev) ? obj.rev : 0;
-    st.stats = cleanStats(obj.stats);
-    st.settings = cleanSettings(obj.settings, st.settings);
-    st.backup = cleanBackupInfo(obj.backup);
     st.session = cleanSession(obj.session, ids);
     if (st.session && st.session.kind === 'test') st.session = null;
     st.test = cleanSession(obj.test, ids);
     if (st.test && st.test.kind !== 'test') st.test = null;
-    const lr = obj.lastResult;
-    if (lr && isInt(lr.day) && isInt(lr.total) && isInt(lr.firstRight)) st.lastResult = { day: lr.day, total: lr.total, firstRight: lr.firstRight, wrong: idList(lr.wrong, ids) };
     const tr = obj.testResult;
     if (tr && isInt(tr.total) && isInt(tr.right) && tr.total > 0) st.testResult = { total: tr.total, right: tr.right, wrong: idList(tr.wrong, ids) };
+    const sh = obj.sheet;
+    if (sh && typeof sh === 'object') {
+      const keys = new Set([0, ...st.folders.map(f => f.id)]);
+      st.sheet = { ids: idList(sh.ids, ids), dir: sh.dir === 'es' ? 'es' : 'de', shown: sh.shown === true, sel: keyList(sh.sel, keys) };
+    }
     return st;
   }
 
   // ---------- Backup ----------
   function makeBackup(state, now) {
     const data = {
-      app: 'vokabeln', v: 1, created: now,
-      stats: state.stats, settings: state.settings, backup: state.backup,
-      cards: state.cards.map(c => [c.es, c.de, c.stage, c.due, c.intro, c.learned ? 1 : 0])
+      app: 'vokabeln', v: 2, created: now,
+      stats: state.stats, settings: state.settings, backup: state.backup, nextFolderId: state.nextFolderId,
+      folders: state.folders.map(f => [f.id, f.name]),
+      cards: state.cards.map(c => [c.es, c.de, c.stage, c.due, c.intro, c.learned ? 1 : 0, c.f || 0])
     };
-    return 'VOKABELN-BACKUP · ' + state.cards.length + ' Vokabeln · Tag ' + state.stats.days + '\n' + JSON.stringify(data);
+    return 'VOKABELN-BACKUP · ' + state.cards.length + ' Vokabeln · ' + state.folders.length + ' Ordner\n' + JSON.stringify(data);
   }
   function parseBackup(text) {
     const t = String(text || '');
@@ -549,24 +610,18 @@ const Core = (() => {
       try { d = JSON.parse(body.replace(/[“”„]/g, '"')); } catch (e2) { d = null; }
     }
     if (!d || d.app !== 'vokabeln' || !Array.isArray(d.cards)) return { ok: false, error: 'Der Text ist kein vollständiges Backup. Wurde vielleicht nur ein Teil kopiert?' };
-    const st = defaultState();
-    for (const a of d.cards) {
-      if (!Array.isArray(a)) continue;
-      const c = cleanCard({ es: a[0], de: a[1], stage: a[2], due: a[3], intro: a[4], learned: a[5] });
-      if (c) { c.id = st.nextId++; st.cards.push(c); }
-    }
-    st.stats = cleanStats(d.stats);
-    st.settings = cleanSettings(d.settings, st.settings);
-    st.backup = cleanBackupInfo(d.backup);
-    return { ok: true, state: st, count: st.cards.length, days: st.stats.days, created: typeof d.created === 'number' ? d.created : null };
+    const raw = d.cards.filter(Array.isArray).map(a => ({ es: a[0], de: a[1], stage: a[2], due: a[3], intro: a[4], learned: a[5], f: a[6] }));
+    const st = assemble(d, raw, false);
+    return { ok: true, state: st, count: st.cards.length, folders: st.folders.length, created: typeof d.created === 'number' ? d.created : null };
   }
   function needsBackupReminder(state) {
     return state.cards.length > 0 && state.stats.days - Math.max(state.backup.atDays, state.backup.remindedAt) >= 7;
   }
 
-  return { INTERVALS, MASTERED, NEW_OPTIONS, dayIndex, dayToDate, defaultState, collapse, fold, splitLine, parseImport, addCards,
-    buildDaily, newSession, answer, summary, tomorrowCount, nextDue, status, counts, testPool, shuffle,
-    checkAnswer, normalize, makeBackup, parseBackup, needsBackupReminder };
+  return { INTERVALS, MASTERED, ROUND, SHEET, dayIndex, dayToDate, defaultState, collapse, fold, shuffle, splitLine, parseImport, addCards,
+    folderKey, inSel, addFolder, renameFolder, deleteFolder, moveAll, cleanupRefs,
+    poolInfo, buildRound, practiceRound, dueBy, nextDue, newSession, doneToday, answer, summary, status, counts,
+    testPool, makeSheet, normalize, makeBackup, parseBackup, needsBackupReminder };
 })();
 /*CORE-END*/
 </script>
@@ -574,7 +629,7 @@ const Core = (() => {
 <script>
 (() => {
 'use strict';
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '2.1.0';
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const today = () => Core.dayIndex(new Date());
@@ -582,7 +637,10 @@ const LANG = { es: 'Spanisch', de: 'Deutsch' };
 const ICON = {
   x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   ok: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
-  check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+  close: '<svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>',
+  sheet: '<svg viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 6 19V5A1.5 1.5 0 0 1 7.5 3.5"/><path d="M14 3.5V8h5M9.5 12.5h6M9.5 16h4"/></svg>',
+  chev: '<svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg>',
+  back: '<svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg>'
 };
 
 let state = Core.defaultState();
@@ -668,10 +726,17 @@ function save() { state.rev = (state.rev || 0) + 1; Store.save(state); }
 
 /* ---------- Hilfen ---------- */
 const reduced = () => document.documentElement.classList.contains('rm');
+const DARKQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+function applyTheme() {
+  const t = state.settings.theme || 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  const dark = t === 'dark' || (t === 'auto' && !!(DARKQ && DARKQ.matches));
+  const m = document.getElementById('themeColor');
+  if (m) m.setAttribute('content', dark ? '#000000' : '#ffffff');
+}
 const RMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 const applyRM = () => document.documentElement.classList.toggle('rm', !!(RMQ && RMQ.matches));
-const plural = (n, one, many) => n === 1 ? '1 ' + one : n + ' ' + many;
-const cardsTxt = n => plural(n, 'Karte', 'Karten');
+const cardsTxt = n => n === 1 ? '1 Karte' : n + ' Karten';
 const sizeCls = t => { const l = String(t).length; return l > 60 ? 's4' : l > 30 ? 's3' : l > 14 ? 's2' : 's1'; };
 function fmtDay(n) {
   try { return Core.dayToDate(n).toLocaleDateString('de-AT', { weekday: 'long', day: 'numeric', month: 'long' }); }
@@ -683,6 +748,10 @@ function fmtDateTime(ms) {
 }
 const wordList = cards => '<ul class="wlist">' + cards.map(c =>
   `<li><span class="es" lang="es">${esc(c.es)}</span><span class="de" lang="de">${esc(c.de)}</span></li>`).join('') + '</ul>';
+const lbar = (left, right) => `<div class="lbar"><div class="lbar-l">${left || ''}</div><div class="lbar-r">${right || ''}</div></div>`;
+const todayHTML = () => `<span class="today">Heute <b>${Core.doneToday(state, today())}</b></span>`;
+const SHEET_BTN = `<button type="button" class="iconbtn boxed" data-act="sheet" aria-label="Zum Abschreiben: 20 zufällige Vokabeln">${ICON.sheet}</button>`;
+function updateToday() { const n = Core.doneToday(state, today()); document.querySelectorAll('.today b').forEach(b => { b.textContent = n; }); }
 
 let toastTimer = null;
 function toast(msg, actLabel, fn) {
@@ -695,16 +764,33 @@ function toast(msg, actLabel, fn) {
 }
 function hideToast() { const t = $('#toast'); t.hidden = true; t.innerHTML = ''; }
 
-/* ---------- Kopfzeile ---------- */
-function renderTop() {
-  const c = Core.counts(state);
-  $('#dayLabel').textContent = 'Tag ' + state.stats.days;
-  $('#progLabel').textContent = c.learned + ' / ' + c.total;
-  $('#barFill').style.width = c.total ? (c.learned / c.total * 100).toFixed(2) + '%' : '0%';
-  const bar = $('#bar');
-  bar.setAttribute('aria-valuemax', c.total);
-  bar.setAttribute('aria-valuenow', c.learned);
-  bar.setAttribute('aria-valuetext', c.learned + ' von ' + c.total + ' gelernt');
+/* ---------- Ordner-Auswahl (Lernen, Abschreiben, Test) ---------- */
+function folderChoices() {
+  const list = state.folders.map(f => ({ key: f.id, name: f.name }));
+  if (state.cards.some(c => !c.f)) list.push({ key: 0, name: 'Ohne Ordner' });
+  return list;
+}
+function curSel(name) {
+  const keys = new Set(folderChoices().map(f => f.key));
+  const s = state.settings[name].filter(k => keys.has(k));
+  if (s.length !== state.settings[name].length) state.settings[name] = s;
+  return s;
+}
+function chipsHTML(sel, act) {
+  const list = folderChoices();
+  if (list.length < 2) return '';
+  let h = `<div class="flabel">Ordner</div><div class="chips"><button type="button" class="chip" data-act="${act}" data-k="all" aria-pressed="${!sel.length}">Alle</button>`;
+  for (const f of list) h += `<button type="button" class="chip" data-act="${act}" data-k="${f.key}" aria-pressed="${sel.includes(f.key)}">${esc(f.name)}</button>`;
+  return h + '</div>';
+}
+function toggleSel(name, k) {
+  if (k === 'all') { state.settings[name] = []; return; }
+  k = +k;
+  const sel = curSel(name);
+  let s = sel.includes(k) ? sel.filter(x => x !== k) : sel.concat(k);
+  const all = folderChoices().map(f => f.key);
+  if (all.every(x => s.includes(x))) s = [];
+  state.settings[name] = s;
 }
 
 /* ---------- Navigation ---------- */
@@ -724,52 +810,30 @@ function resetView(v) {
 }
 function render() {
   renderedDay = today();
-  renderTop();
   ({ learn: renderLearn, test: renderTest, vocab: renderVocab, settings: renderSettings })[tab]();
 }
 
 /* ---------- Karten-Spieler (Lernen, Üben, Test) ---------- */
 function Player(root, cfg) {
-  const typing = !!cfg.typing();
   root.classList.add('full');
-  root.innerHTML = `<div class="player${typing ? ' typing' : ''}">
-    <div class="meta"><span class="remain"></span>${cfg.quit ? `<button type="button" class="link" data-a="quit">${esc(cfg.quit)}</button>` : '<span></span>'}</div>
+  root.innerHTML = `<div class="player">
+    ${lbar(`<button type="button" class="iconbtn" data-a="quit" aria-label="${esc(cfg.quitLabel)}">${ICON.close}</button><span class="remain"></span>`, cfg.right)}
     <div class="stage"></div>
     <div class="controls"></div>
-    ${typing ? '<div class="spacer"></div>' : ''}
   </div>`;
   const stage = $('.stage', root), controls = $('.controls', root), remain = $('.remain', root);
-  let card = null, cur = null, flipped = false, checked = false, lastOk = false, busy = false, drag = null, gone = false, input = null, goBtn = null;
+  let card = null, cur = null, flipped = false, busy = false, drag = null, gone = false;
 
-  $('.meta', root).addEventListener('click', e => { if (e.target.closest('[data-a="quit"]') && !gone) cfg.onQuit(); });
-
-  if (typing) {
-    controls.innerHTML = `<form class="typerow" novalidate autocomplete="off">
-      <input class="answer" type="text" lang="es" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
-        enterkeyhint="go" placeholder="Auf Spanisch …" aria-label="Antwort auf Spanisch">
-      <button type="submit" class="btn primary go">Prüfen</button></form>`;
-    input = $('.answer', controls);
-    goBtn = $('.go', controls);
-    const keep = e => e.preventDefault(); // Tastatur offen lassen
-    goBtn.addEventListener('pointerdown', keep);
-    goBtn.addEventListener('mousedown', keep);
-    $('form', controls).addEventListener('submit', e => {
-      e.preventDefault();
-      if (busy || gone || !cur) return;
-      if (!checked) check(); else next();
-    });
-  } else {
-    controls.addEventListener('click', e => {
-      const b = e.target.closest('[data-a]');
-      if (!b || busy || gone) return;
-      if (b.dataset.a === 'flip') setFlip(true);
-      else if (b.dataset.a === 'yes') commit(true);
-      else if (b.dataset.a === 'no') commit(false);
-    });
-  }
+  $('.lbar', root).addEventListener('click', e => { if (e.target.closest('[data-a="quit"]') && !gone) { gone = true; cfg.onQuit(); } });
+  controls.addEventListener('click', e => {
+    const b = e.target.closest('[data-a]');
+    if (!b || busy || gone) return;
+    if (b.dataset.a === 'flip') setFlip(true);
+    else if (b.dataset.a === 'yes') commit(true);
+    else if (b.dataset.a === 'no') commit(false);
+  });
 
   function promptSide(c) {
-    if (typing) return 'de';
     const d = state.settings.direction;
     if (d === 'es-de') return 'es';
     if (d === 'de-es') return 'de';
@@ -777,41 +841,36 @@ function Player(root, cfg) {
     if (s.dir[c.id] !== 'es' && s.dir[c.id] !== 'de') s.dir[c.id] = Math.random() < 0.5 ? 'es' : 'de';
     return s.dir[c.id];
   }
-
   function showCard(anim) {
     if (gone) return;
     const s = cfg.session();
     while (s && s.queue.length && !byId.has(s.queue[0])) s.queue.shift();
     if (!s || !s.queue.length) { gone = true; cfg.onDone(); return; }
     cur = byId.get(s.queue[0]);
-    flipped = false; checked = false; busy = false; drag = null;
+    flipped = false; busy = false; drag = null;
     const ps = promptSide(cur), as = ps === 'es' ? 'de' : 'es';
     const q = cur[ps], a = cur[as];
     const el = document.createElement('div');
     el.className = 'card' + (anim && !reduced() ? ' enter' : '');
-    if (!typing) { el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', 'Karte: ' + q + '. Tippen zum Umdrehen'); }
+    el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-label', 'Karte: ' + q + '. Tippen zum Umdrehen');
     el.innerHTML = `<div class="inner">
-      <div class="face front"><div class="label">${typing ? 'Deutsch → Spanisch' : LANG[ps]}</div>
-        <div class="word ${sizeCls(q)}" lang="${ps}">${esc(q)}</div>${typing ? '' : '<div class="hint">Tippen zum Umdrehen</div>'}</div>
-      <div class="face back"><div class="label">${LANG[as]}</div>
-        <div class="sub" lang="${ps}">${esc(q)}</div><div class="word ${sizeCls(a)}" lang="${as}">${esc(a)}</div><div class="fb" aria-live="polite"></div></div>
+      <div class="face front"><div class="label">${LANG[ps]}</div><div class="word ${sizeCls(q)}" lang="${ps}">${esc(q)}</div><div class="hint">Tippen zum Umdrehen</div></div>
+      <div class="face back"><div class="label">${LANG[as]}</div><div class="sub" lang="${ps}">${esc(q)}</div><div class="word ${sizeCls(a)}" lang="${as}">${esc(a)}</div></div>
     </div>`;
     stage.textContent = '';
     stage.appendChild(el);
     card = el;
     bindCard(el);
     remain.textContent = 'noch ' + s.queue.length;
-    if (typing) { input.value = ''; goBtn.textContent = 'Prüfen'; }
-    else renderControls();
+    renderControls();
   }
-
   function renderControls() {
     controls.innerHTML = flipped
       ? `<button type="button" class="btn bad" data-a="no">${ICON.x}Nicht gewusst</button><button type="button" class="btn good" data-a="yes">${ICON.ok}Gewusst</button>`
-      : `<button type="button" class="btn" data-a="flip">Umdrehen</button>`;
+      : `<button type="button" class="btn primary" data-a="flip">Umdrehen</button>`;
   }
   function setFlip(v) {
-    if (!card || typing) return;
+    if (!card) return;
     flipped = v;
     card.classList.toggle('flipped', v);
     renderControls();
@@ -834,34 +893,12 @@ function Player(root, cfg) {
     setTimeout(() => showCard(true), 250);
   }
   function commit(ok) {
-    if (busy || gone || !cur || typing) return;
+    if (busy || gone || !cur) return;
     busy = true;
     cfg.answer(ok);          // Daten sofort speichern
     flyOut(ok ? 1 : -1);
   }
-  function check() {
-    const val = input.value;
-    if (!val.trim()) { input.focus(); return; }
-    const r = Core.checkAnswer(val, cur.es);
-    checked = true; lastOk = r.ok;
-    cfg.answer(r.ok);
-    const fb = $('.fb', card);
-    fb.className = 'fb ' + (r.ok ? 'ok' : 'ko');
-    fb.textContent = r.ok ? (r.accent ? 'Richtig, aber mit Akzent: ' + r.match : 'Richtig!') : r.article ? 'Fast – der Artikel fehlt: ' + r.match : 'Leider falsch. Du hast geschrieben: ' + val.trim();
-    card.style.setProperty(r.ok ? '--g' : '--r', '1');
-    card.classList.add('flipped');
-    goBtn.textContent = 'Weiter';
-    input.focus();
-  }
-  function next() {
-    busy = true;
-    input.value = '';
-    input.focus();
-    flyOut(lastOk ? 1 : -1);
-  }
-
   function bindCard(el) {
-    if (typing) return;
     el.addEventListener('pointerdown', e => {
       if (busy || gone || (e.pointerType === 'mouse' && e.button !== 0)) return;
       drag = { x: e.clientX, y: e.clientY, t: performance.now(), dx: 0, moved: false };
@@ -892,11 +929,10 @@ function Player(root, cfg) {
   }
 
   showCard(false);
-  if (typing && input) { try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); } }
   return {
     destroy() { gone = true; },
     key(e) {
-      if (typing || busy || gone) return;
+      if (busy || gone) return;
       if (e.target.closest && e.target.closest('button')) return;
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setFlip(!flipped); }
       else if (e.key === 'ArrowRight' && flipped) { e.preventDefault(); commit(true); }
@@ -906,108 +942,149 @@ function Player(root, cfg) {
 }
 
 /* ---------- Lernen ---------- */
-let practiceNote = null;
+const ui = { learnMode: null, round: null };
 function endLearnSession() {
   const s = state.session;
   if (!s) return;
   const sm = Core.summary(s);
-  if (s.kind === 'daily') {
-    if (sm.answered) {
-      const r = state.lastResult;
-      if (r && r.day === s.day) {
-        r.total += sm.answered; r.firstRight += sm.firstRight;
-        for (const id of sm.wrong) if (!r.wrong.includes(id)) r.wrong.push(id);
-      } else state.lastResult = { day: s.day, total: sm.answered, firstRight: sm.firstRight, wrong: sm.wrong };
-    }
-  } else if (sm.answered) practiceNote = sm;
+  ui.round = sm.answered ? { kind: s.kind, answered: sm.answered, firstRight: sm.firstRight, wrong: sm.wrong } : null;
   state.session = null;
   save();
 }
 function tidySession(t) {
   const s = state.session;
   if (!s) return;
-  if (s.day !== t) { state.session = null; save(); return; }
+  if (s.day !== t) { state.session = null; ui.round = null; save(); return; }
   s.queue = s.queue.filter(id => byId.has(id));
   if (!s.queue.length) endLearnSession();
+}
+function reminderHTML() {
+  if (!Core.needsBackupReminder(state)) return '';
+  return `<div class="remind"><p><b>Zeit für ein Backup.</b> Sichere deinen Lernstand kurz in den Notizen – falls iOS die Daten löscht.</p>
+    <div class="row2"><button type="button" class="btn primary" data-act="bk-copy">Backup kopieren</button><button type="button" class="btn" data-act="bk-later">Später</button></div></div>`;
+}
+function doneText(sel, t) {
+  const n = Core.dueBy(state, sel, t + 1);
+  if (n > 0) return `<strong>Alles erledigt.</strong><small>Morgen ${n === 1 ? 'ist 1 Karte' : 'sind ' + n + ' Karten'} fällig.</small>`;
+  const nd = Core.nextDue(state, sel, t);
+  return '<strong>Alles erledigt.</strong>' + (nd ? `<small>Die nächste Wiederholung ist am ${esc(fmtDay(nd))}.</small>` : '');
 }
 function renderLearn() {
   const v = views.learn;
   resetView(v);
   if (!state.cards.length) {
+    ui.learnMode = null; ui.round = null;
     v.innerHTML = `<div class="empty"><div class="big">ñ</div><h1>Noch keine Vokabeln</h1>
-      <p class="muted">Füge deine Vokabeln ein – eine pro Zeile, z.&nbsp;B. <i>el tiempo ; das Wetter</i>.</p>
-      <button type="button" class="btn primary wide" data-act="go-vocab">Vokabeln einfügen</button></div>`;
+      <p class="muted">Leg unter „Vokabeln“ einen Ordner an – zum Beispiel für jede Unidad – und füg dort deine Vokabeln ein.</p>
+      <button type="button" class="btn primary wide" data-act="go-vocab">Zu den Vokabeln</button></div>`;
     return;
   }
+  if (ui.learnMode === 'sheet') { renderSheet(v); return; }
   const t = today();
   tidySession(t);
-  if (!state.session) {
-    const r = state.lastResult;
-    if (!(r && r.day === t)) {
-      const q = Core.buildDaily(state, t);
-      if (q.length) { state.session = Core.newSession('daily', q, t); save(); }
-    }
-  }
   if (state.session) {
     activePlayer = Player(v, {
-      typing: () => state.settings.typeDaily,
       session: () => state.session,
-      answer: ok => { Core.answer(state, state.session, ok, today()); save(); renderTop(); },
-      onDone: () => { endLearnSession(); renderLearn(); }
+      quitLabel: 'Runde beenden',
+      right: todayHTML() + SHEET_BTN,
+      answer: ok => { Core.answer(state, state.session, ok, today()); save(); updateToday(); },
+      onDone: () => { endLearnSession(); renderLearn(); },
+      onQuit: () => { endLearnSession(); renderLearn(); }
     });
     return;
   }
-  renderDone(v, t);
-}
-function finishText(t) {
-  const n = Core.tomorrowCount(state, t);
-  if (n > 0) return `<strong>Für heute erledigt</strong>, morgen ${n === 1 ? 'kommt 1 Karte' : 'kommen ' + n + ' Karten'}.`;
-  const nd = Core.nextDue(state, t);
-  return '<strong>Für heute erledigt</strong>, morgen kommen keine Karten.' + (nd ? `<small>Die nächste Wiederholung ist am ${esc(fmtDay(nd))}.</small>` : '');
-}
-function renderDone(v, t) {
-  const r = state.lastResult && state.lastResult.day === t ? state.lastResult : null;
-  const q = Core.buildDaily(state, t);
-  const wrong = r ? r.wrong.map(id => byId.get(id)).filter(Boolean) : [];
-  let h = '<div class="done">';
-  if (r) h += `<div class="score">${r.firstRight} / ${r.total}</div><p class="score-sub">beim ersten Versuch</p>`;
-  if (practiceNote) { h += `<p class="note">Übungsrunde: ${practiceNote.firstRight} / ${practiceNote.answered} beim ersten Versuch</p>`; practiceNote = null; }
-  if (q.length) h += `<button type="button" class="btn primary wide" data-act="more">Weiter lernen · ${cardsTxt(q.length)}</button>`;
-  else h += `<p class="finish">${finishText(t)}</p>`;
-  if (wrong.length) {
-    h += `<h3 class="sec">Falsch beim ersten Versuch</h3>${wordList(wrong)}
-      <button type="button" class="btn wide" data-act="again">Die Falschen nochmal</button>`;
+  const sel = curSel('selLearn');
+  const p = Core.poolInfo(state, sel, t);
+  const avail = p.due + p.fresh;
+  let h;
+  if (ui.round) {
+    const r = ui.round;
+    const wrong = r.wrong.map(id => byId.get(id)).filter(Boolean);
+    h = lbar('', todayHTML() + SHEET_BTN) + `<div class="wrap">
+      <div class="score">${r.firstRight} / ${r.answered}</div>
+      <p class="score-sub">${r.kind === 'practice' ? 'Übungsrunde · ' : ''}beim ersten Versuch</p>`;
+    h += avail
+      ? `<button type="button" class="btn primary wide" data-act="start">Weiter · nächste ${cardsTxt(Math.min(Core.ROUND, avail))}</button>`
+      : `<p class="finish">${doneText(sel, t)}</p>`;
+    if (wrong.length) h += `<h3 class="sec">Falsch beim ersten Versuch</h3>${wordList(wrong)}<button type="button" class="btn wide" data-act="again">Die Falschen nochmal</button>`;
+    h += `<button type="button" class="btn wide" data-act="finish">Fertig</button>`;
+  } else {
+    h = lbar('<h1 class="ttl">Lernen</h1>', todayHTML() + SHEET_BTN) + `<div class="wrap">`;
+    h += chipsHTML(sel, 'lsel');
+    h += `<div class="pool"><div><b>${p.due}</b>fällig</div><div><b>${p.fresh}</b>neu</div><div><b>${p.total}</b>insgesamt</div></div>`;
+    if (avail) {
+      h += `<button type="button" class="btn primary wide" data-act="start">Lernen · ${cardsTxt(Math.min(Core.ROUND, avail))}</button>
+        <p class="help center">Die Karten kommen durcheinander. Lern so viele Runden, wie du willst.</p>`;
+    } else if (p.total) {
+      h += `<p class="finish">${doneText(sel, t)}</p>`;
+      if (p.seen) h += `<button type="button" class="btn wide" data-act="practice">Trotzdem üben · ${cardsTxt(Math.min(Core.ROUND, p.seen))} zufällig</button>`;
+    } else {
+      h += `<p class="finish"><small>In dieser Auswahl sind keine Vokabeln.</small></p>`;
+    }
   }
-  if (Core.needsBackupReminder(state)) {
-    h += `<div class="remind"><p><b>Zeit für ein Backup.</b> Sichere deinen Lernstand kurz in den Notizen – falls iOS die Daten löscht.</p>
-      <div class="row2"><button type="button" class="btn primary" data-act="bk-copy">Backup kopieren</button><button type="button" class="btn" data-act="bk-later">Später</button></div></div>`;
-  }
-  v.innerHTML = h + '</div>';
+  v.innerHTML = h + reminderHTML() + '</div>';
 }
+function startSession(kind, ids) {
+  if (!ids.length) { renderLearn(); return; }
+  state.session = Core.newSession(kind, ids, today());
+  ui.round = null;
+  save();
+  renderLearn();
+}
+
+/* ---------- Zum Abschreiben ---------- */
+function newSheet(dir) {
+  const sel = curSel('selLearn');
+  state.sheet = { ids: Core.makeSheet(state, sel), dir: dir || 'de', shown: false, sel: sel.slice() };
+  save();
+}
+function renderSheet(v) {
+  const sel = curSel('selLearn');
+  let sh = state.sheet;
+  if (sh) sh.ids = sh.ids.filter(id => byId.has(id));
+  if (!sh || !sh.ids.length || JSON.stringify(sh.sel || []) !== JSON.stringify(sel)) { newSheet(sh ? sh.dir : 'de'); sh = state.sheet; }
+  const qs = sh.dir, as = qs === 'de' ? 'es' : 'de';
+  const items = sh.ids.map(id => byId.get(id)).filter(Boolean);
+  let h = lbar(`<button type="button" class="link back" data-act="sheet-close">${ICON.back}Lernen</button>`, '') + `<div class="wrap">
+    <h1 class="ttl">Zum Abschreiben</h1>
+    <p class="help">Schreib die Wörter auf ein Blatt und übersetz sie. Dann deck die Lösungen auf und kontrollier dich selbst.</p>`;
+  h += chipsHTML(sel, 'ssel');
+  h += `<div class="seg" style="margin-top:12px"><button type="button" data-act="sheet-dir" data-d="de" aria-pressed="${qs === 'de'}">Deutsch → Spanisch</button><button type="button" data-act="sheet-dir" data-d="es" aria-pressed="${qs === 'es'}">Spanisch → Deutsch</button></div>`;
+  if (!items.length) {
+    h += `<p class="finish"><small>In dieser Auswahl sind keine Vokabeln.</small></p></div>`;
+    v.innerHTML = h;
+    return;
+  }
+  h += '<ol class="sheetlist">' + items.map((c, i) => `<li><span class="n">${i + 1}.</span><span class="qa"><span class="q" lang="${qs}">${esc(c[qs])}</span>${sh.shown ? `<span class="a" lang="${as}">${esc(c[as])}</span>` : ''}</span></li>`).join('') + '</ol>';
+  h += `<button type="button" class="btn primary wide" data-act="sheet-show">${sh.shown ? 'Lösungen verbergen' : 'Lösungen zeigen'}</button>
+    <button type="button" class="btn wide" data-act="sheet-new">Neue ${Core.SHEET} Vokabeln</button></div>`;
+  v.innerHTML = h;
+}
+
 views.learn.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   const t = today();
   switch (b.dataset.act) {
-    case 'go-vocab': vocab.mode = 'add'; show('vocab'); break;
-    case 'more': {
-      const q = Core.buildDaily(state, t);
-      if (q.length) { state.session = Core.newSession('daily', q, t); save(); }
-      renderLearn(); break;
-    }
-    case 'again': {
-      const r = state.lastResult;
-      const ids = r && r.day === t ? r.wrong.filter(id => byId.has(id)) : [];
-      if (ids.length) { state.session = Core.newSession('practice', ids, t); save(); }
-      renderLearn(); break;
-    }
+    case 'go-vocab': show('vocab'); break;
+    case 'lsel': toggleSel('selLearn', b.dataset.k); save(); renderLearn(); break;
+    case 'start': startSession('learn', Core.buildRound(state, curSel('selLearn'), t)); break;
+    case 'practice': startSession('practice', Core.practiceRound(state, curSel('selLearn'))); break;
+    case 'again': startSession('practice', ui.round ? Core.shuffle(ui.round.wrong.filter(id => byId.has(id))) : []); break;
+    case 'finish': ui.round = null; renderLearn(); break;
+    case 'sheet': ui.learnMode = 'sheet'; renderLearn(); views.learn.scrollTop = 0; break;
+    case 'sheet-close': ui.learnMode = null; renderLearn(); views.learn.scrollTop = 0; break;
+    case 'ssel': toggleSel('selLearn', b.dataset.k); save(); renderLearn(); break;
+    case 'sheet-dir': if (state.sheet) { state.sheet.dir = b.dataset.d === 'es' ? 'es' : 'de'; save(); } renderLearn(); break;
+    case 'sheet-show': if (state.sheet) { state.sheet.shown = !state.sheet.shown; save(); } renderLearn(); break;
+    case 'sheet-new': newSheet(state.sheet ? state.sheet.dir : 'de'); renderLearn(); views.learn.scrollTop = 0; break;
     case 'bk-copy': copyBackup(); break;
     case 'bk-later': state.backup.remindedAt = state.stats.days; save(); renderLearn(); break;
   }
 });
 
 /* ---------- Test ---------- */
-const testForm = { from: '', to: '', count: 20 };
+const testForm = { count: 20 };
 function endTest() {
   const s = state.test;
   if (!s) return;
@@ -1015,18 +1092,6 @@ function endTest() {
   state.testResult = sm.answered ? { total: sm.answered, right: sm.firstRight, wrong: sm.wrong } : null;
   state.test = null;
   save();
-}
-function testParams() {
-  const N = state.cards.length;
-  let from = parseInt(testForm.from, 10), to = parseInt(testForm.to, 10);
-  if (!isFinite(from)) from = 1;
-  if (!isFinite(to)) to = N;
-  from = Math.min(Math.max(1, from), Math.max(1, N));
-  to = Math.min(Math.max(1, to), Math.max(1, N));
-  if (from > to) [from, to] = [to, from];
-  const pool = Core.testPool(state, from, to);
-  const n = testForm.count === 'all' ? pool.length : Math.min(testForm.count, pool.length);
-  return { N, from, to, pool, n };
 }
 function renderTest() {
   const v = views.test;
@@ -1037,10 +1102,10 @@ function renderTest() {
   }
   if (state.test) {
     activePlayer = Player(v, {
-      typing: () => state.settings.typeTest,
       session: () => state.test,
-      quit: 'Test beenden',
-      answer: ok => { Core.answer(state, state.test, ok, today()); save(); renderTop(); },
+      quitLabel: 'Test beenden',
+      right: '<span class="today">Test</span>',
+      answer: ok => { Core.answer(state, state.test, ok, today()); save(); },
       onQuit: () => { endTest(); renderTest(); },
       onDone: () => { endTest(); renderTest(); }
     });
@@ -1049,139 +1114,191 @@ function renderTest() {
   if (state.testResult) {
     const r = state.testResult;
     const wrong = r.wrong.map(id => byId.get(id)).filter(Boolean);
-    v.innerHTML = `<div class="done"><div class="score">${Math.round(r.right / r.total * 100)} %</div>
+    v.innerHTML = lbar('<h1 class="ttl">Test</h1>', '') + `<div class="wrap"><div class="score">${Math.round(r.right / r.total * 100)} %</div>
       <p class="score-sub">${r.right} von ${r.total} richtig</p>
-      ${wrong.length ? `<h3 class="sec">Falsch – kommen ab morgen in die tägliche Einheit</h3>${wordList(wrong)}` : '<p class="finish">Alles richtig. Stark!</p>'}
+      ${wrong.length ? `<h3 class="sec">Falsch – kommen ab morgen beim Lernen wieder</h3>${wordList(wrong)}` : '<p class="finish">Alles richtig. Stark!</p>'}
       <button type="button" class="btn primary wide" data-act="newtest">Neuer Test</button></div>`;
     return;
   }
-  const N = state.cards.length;
-  if (!N) {
+  if (!state.cards.length) {
     v.innerHTML = `<div class="empty"><h1>Noch keine Vokabeln</h1><p class="muted">Sobald du Vokabeln gelernt hast, kannst du dich hier testen.</p></div>`;
     return;
   }
-  const p = testParams();
-  let chips = '';
-  if (N > 500) {
-    for (let a = 1; a <= N; a += 500) {
-      const b = Math.min(a + 499, N);
-      chips += `<button type="button" class="chip" data-act="range" data-from="${a}" data-to="${b}" aria-pressed="${p.from === a && p.to === b}">${a}–${b}</button>`;
-    }
-  }
-  chips += `<button type="button" class="chip" data-act="range" data-from="1" data-to="${N}" aria-pressed="${p.from === 1 && p.to === N}">Alle</button>`;
+  const sel = curSel('selTest');
+  const pool = Core.testPool(state, sel);
+  const total = Core.poolInfo(state, sel, today()).total;
+  const n = testForm.count === 'all' ? pool.length : Math.min(testForm.count, pool.length);
   const cnt = c => `<button type="button" data-act="count" data-n="${c}" aria-pressed="${testForm.count === c}">${c === 'all' ? 'Alle' : c}</button>`;
-  v.innerHTML = `<div class="wrap">
-    <h2 class="h">Großer Test</h2>
-    <p class="help">Getestet werden nur Karten, die du schon einmal gewusst hast – in zufälliger Reihenfolge. Falsche fallen auf Stufe 1 zurück und kommen ab morgen in die tägliche Einheit.</p>
-    <div class="flabel">Bereich</div>
-    <div class="chips">${chips}</div>
-    <div class="range">
-      <label>Von Karte<input class="tf" id="tFrom" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="${N}" placeholder="1" value="${esc(testForm.from)}"></label>
-      <label>bis Karte<input class="tf" id="tTo" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="${N}" placeholder="${N}" value="${esc(testForm.to)}"></label>
-    </div>
+  v.innerHTML = lbar('<h1 class="ttl">Test</h1>', '') + `<div class="wrap">
+    <p class="help">Zufällige Reihenfolge, jede Karte nur einmal. Falsche fallen auf Stufe 1 zurück und kommen ab morgen beim Lernen wieder.</p>
+    ${chipsHTML(sel, 'tsel')}
     <div class="flabel">Anzahl</div>
     <div class="seg">${cnt(20)}${cnt(50)}${cnt('all')}</div>
-    <p class="help" id="tInfo"></p>
-    <button type="button" class="btn primary wide" data-act="start" id="tStart"></button>
+    <p class="help">${pool.length} von ${total} Karten in dieser Auswahl hast du schon gelernt – nur die kommen im Test vor.</p>
+    <button type="button" class="btn primary wide" data-act="start" ${n ? '' : 'disabled'}>${n ? 'Test starten · ' + cardsTxt(n) : 'Noch keine gelernten Karten'}</button>
   </div>`;
-  updateTestInfo();
-}
-function updateTestInfo() {
-  const info = $('#tInfo'), btn = $('#tStart');
-  if (!info || !btn) return;
-  const p = testParams();
-  info.textContent = `${p.pool.length} gelernte ${p.pool.length === 1 ? 'Karte' : 'Karten'} im Bereich ${p.from}–${p.to}.`;
-  btn.textContent = p.n ? `Test starten · ${cardsTxt(p.n)}` : 'Keine gelernten Karten im Bereich';
-  btn.disabled = !p.n;
-  views.test.querySelectorAll('[data-act="range"]').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.from === p.from && +c.dataset.to === p.to)));
 }
 views.test.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   switch (b.dataset.act) {
-    case 'range': testForm.from = b.dataset.from; testForm.to = b.dataset.to; renderTest(); break;
+    case 'tsel': toggleSel('selTest', b.dataset.k); save(); renderTest(); break;
     case 'count': testForm.count = b.dataset.n === 'all' ? 'all' : +b.dataset.n; renderTest(); break;
     case 'start': {
-      const p = testParams();
-      if (!p.n) return;
-      state.test = Core.newSession('test', Core.shuffle(p.pool).slice(0, p.n), today());
+      const pool = Core.testPool(state, curSel('selTest'));
+      const n = testForm.count === 'all' ? pool.length : Math.min(testForm.count, pool.length);
+      if (!n) return;
+      state.test = Core.newSession('test', Core.shuffle(pool).slice(0, n), today());
       state.testResult = null;
       save(); renderTest(); break;
     }
     case 'newtest': state.testResult = null; save(); renderTest(); break;
   }
 });
-views.test.addEventListener('input', e => {
-  if (e.target.id === 'tFrom') { testForm.from = e.target.value; updateTestInfo(); }
-  if (e.target.id === 'tTo') { testForm.to = e.target.value; updateTestInfo(); }
-});
 
-/* ---------- Vokabeln ---------- */
-const vocab = { mode: null, query: '', editId: null, confirmAll: false, msg: null, text: '' };
+/* ---------- Vokabeln & Ordner ---------- */
+const vs = { folder: null, mode: null, query: '', fquery: '', editId: null, confirm: null, newOpen: false, newName: '', renaming: false, err: null, msg: null, text: '' };
 let searchTimer = null;
+const folderName = key => key === 0 ? 'Ohne Ordner' : ((state.folders.find(f => f.id === key) || {}).name || '');
+const folderExists = key => key === 0 ? state.cards.some(c => !c.f) : state.folders.some(f => f.id === key);
+function resetFolderUI() { vs.mode = null; vs.fquery = ''; vs.editId = null; vs.confirm = null; vs.renaming = false; vs.err = null; vs.msg = null; vs.text = ''; }
 function renderVocab() {
   const v = views.vocab;
   resetView(v);
-  const N = state.cards.length;
-  const mode = vocab.mode || (N ? 'list' : 'add');
-  let h = `<div class="wrap"><div class="seg">
-    <button type="button" data-act="vmode" data-m="list" aria-pressed="${mode === 'list'}">Liste (${N})</button>
-    <button type="button" data-act="vmode" data-m="add" aria-pressed="${mode === 'add'}">Einfügen</button></div>`;
-  if (mode === 'add') {
-    if (vocab.msg) h += `<div class="msg" role="status">${vocab.msg}</div>`;
-    h += `<p class="help">Eine Vokabel pro Zeile: <b>spanisch ; deutsch</b>. Als Trenner gehen auch Tab, - , –, — und =. Mehrere Bedeutungen mit Schrägstrich: <i>el tiempo ; das Wetter / die Zeit</i>. Die Reihenfolge ist deine Lernreihenfolge – neue Vokabeln kommen hinten dazu.</p>
-      <textarea id="imp" rows="12" placeholder="el tiempo ; das Wetter / die Zeit&#10;la canción ; das Lied&#10;viajar ; reisen" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Vokabeln zum Einfügen">${esc(vocab.text)}</textarea>
-      <button type="button" class="btn primary wide" data-act="import">Hinzufügen</button>`;
+  if (vs.folder !== null && !folderExists(vs.folder)) { vs.folder = null; resetFolderUI(); }
+  if (vs.folder === null) renderFolders(v); else renderFolder(v);
+}
+function vrowHTML(c, n, showFolder) {
+  const st = Core.status(c);
+  return `<button type="button" class="vrow" data-act="edit" data-id="${c.id}"><i class="dot ${st === 'new' ? '' : st}" title="${st === 'new' ? 'neu' : st === 'ok' ? 'sitzt' : 'am Lernen'}"></i><span class="num">${n}</span><span class="txt"><span class="es" lang="es">${esc(c.es)}</span><span class="de" lang="de">${esc(c.de)}</span>${showFolder ? `<span class="fo">${esc(folderName(c.f || 0))}</span>` : ''}</span></button>`;
+}
+function veditHTML(c) {
+  const opts = state.folders.map(f => `<option value="${f.id}"${c.f === f.id ? ' selected' : ''}>${esc(f.name)}</option>`).join('') + (c.f ? '' : '<option value="0" selected>Ohne Ordner</option>');
+  return `<div class="vedit" data-id="${c.id}">
+    <label for="e-es">Spanisch</label><input class="tf" id="e-es" lang="es" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(c.es)}">
+    <label for="e-de">Deutsch</label><input class="tf" id="e-de" lang="de" autocorrect="off" spellcheck="false" value="${esc(c.de)}">
+    ${state.folders.length ? `<label for="e-f">Ordner</label><select class="tf" id="e-f">${opts}</select>` : ''}
+    <div class="row2"><button type="button" class="btn primary" data-act="save" data-id="${c.id}">Speichern</button>
+      <button type="button" class="btn bad" data-act="del" data-id="${c.id}">Löschen</button>
+      <button type="button" class="btn" data-act="cancel">Abbrechen</button></div></div>`;
+}
+function folderRowHTML(key, name) {
+  const c = Core.counts(state, key);
+  const pct = x => c.total ? (x / c.total * 100).toFixed(1) : 0;
+  return `<button type="button" class="frow${key === 0 ? ' loose' : ''}" data-act="open" data-f="${key}"><span class="ftxt">
+    <span class="fname">${esc(name)}</span><span class="fmeta">${c.total} ${c.total === 1 ? 'Vokabel' : 'Vokabeln'} · ${c.ok} sitzen · ${c.new} neu</span>
+    <span class="mini"><i class="ok" style="width:${pct(c.ok)}%"></i><i class="learn" style="width:${pct(c.learn)}%"></i></span></span>${ICON.chev}</button>`;
+}
+function renderFolders(v) {
+  let h = lbar('<h1 class="ttl">Vokabeln</h1>', '') + '<div class="wrap">';
+  if (state.cards.length) h += `<input class="tf search" id="vq" type="search" placeholder="In allen Ordnern suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Alle Vokabeln durchsuchen" value="${esc(vs.query)}">`;
+  h += '<div id="vbody"></div>';
+  h += vs.newOpen
+    ? `<div class="boxform"><label class="flabel" for="nf" style="display:block;margin-top:0">Name des neuen Ordners</label>
+        <input class="tf" id="nf" maxlength="60" autocomplete="off" value="${esc(vs.newName)}">
+        ${vs.err ? `<p class="err">${esc(vs.err)}</p>` : ''}
+        <div class="row2"><button type="button" class="btn primary" data-act="nf-create">Erstellen</button><button type="button" class="btn" data-act="nf-cancel">Abbrechen</button></div></div>`
+    : `<button type="button" class="btn wide${state.folders.length ? '' : ' primary'}" data-act="nf-open">＋ Neuer Ordner</button>`;
+  if (state.cards.length || state.folders.length) {
+    h += `<div class="danger-zone">` + (vs.confirm === 'all'
+      ? `<div class="confirm"><p><b>Wirklich ${state.folders.length === 1 ? 'den Ordner' : 'alle ' + state.folders.length + ' Ordner'} und ${state.cards.length === 1 ? 'die Vokabel' : 'alle ' + state.cards.length + ' Vokabeln'} samt Lernstand löschen?</b> Das lässt sich nur mit einem Backup rückgängig machen.</p>
+          <div class="row2"><button type="button" class="btn danger" data-act="delall2">Ja, alles löschen</button><button type="button" class="btn" data-act="delall0">Abbrechen</button></div></div>`
+      : `<button type="button" class="btn wide redtext" data-act="delall">Alles löschen</button>`) + '</div>';
+  }
+  v.innerHTML = h + '</div>';
+  renderVBody();
+  if (vs.newOpen) { const i = $('#nf'); if (i) i.focus(); }
+}
+function renderVBody() {
+  const box = $('#vbody');
+  if (!box) return;
+  const q = Core.fold(vs.query.trim().toLowerCase());
+  if (q) {
+    const out = [];
+    state.cards.forEach(c => {
+      if (!Core.fold(c.es.toLowerCase()).includes(q) && !Core.fold(c.de.toLowerCase()).includes(q)) return;
+      out.push(c.id === vs.editId ? veditHTML(c) : vrowHTML(c, '', true));
+    });
+    box.innerHTML = out.length ? out.join('') : '<p class="muted center">Nichts gefunden.</p>';
+    return;
+  }
+  let h = '';
+  for (const f of state.folders) h += folderRowHTML(f.id, f.name);
+  if (state.cards.some(c => !c.f)) h += folderRowHTML(0, 'Ohne Ordner');
+  if (!h) h = `<p class="help">Noch keine Ordner. Leg für jede Unidad oder Klasse einen eigenen Ordner an – den Namen bestimmst du. Danach fügst du die Vokabeln direkt in den Ordner ein.</p>`;
+  box.innerHTML = h;
+}
+function renderFolder(v) {
+  const key = vs.folder, loose = key === 0, name = folderName(key);
+  const c = Core.counts(state, key);
+  const mode = loose ? 'list' : (vs.mode || (c.total ? 'list' : 'add'));
+  let h = lbar(`<button type="button" class="link back" data-act="back">${ICON.back}Ordner</button>`, loose || vs.renaming ? '' : `<button type="button" class="link" data-act="rn-open">Umbenennen</button>`) + '<div class="wrap">';
+  if (vs.renaming) {
+    h += `<div class="boxform" style="margin-top:0"><label class="flabel" for="rn" style="display:block;margin-top:0">Neuer Name</label>
+      <input class="tf" id="rn" maxlength="60" autocomplete="off" value="${esc(name)}">${vs.err ? `<p class="err">${esc(vs.err)}</p>` : ''}
+      <div class="row2"><button type="button" class="btn primary" data-act="rn-save">Speichern</button><button type="button" class="btn" data-act="rn-cancel">Abbrechen</button></div></div>`;
+  } else h += `<h1 class="ttl">${esc(name)}</h1>`;
+  if (loose) {
+    h += `<p class="help">Diese Vokabeln gehören noch zu keinem Ordner.</p>`;
+    h += state.folders.length
+      ? `<div class="row2"><select class="tf" id="mv" aria-label="Zielordner" style="flex:1">${state.folders.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join('')}</select><button type="button" class="btn primary" data-act="moveall" style="flex:none">Alle verschieben</button></div>`
+      : `<p class="help">Leg zuerst einen Ordner an, dann kannst du sie dorthin verschieben.</p>`;
   } else {
-    const c = Core.counts(state);
-    h += `<input class="tf search" id="vsearch" type="search" placeholder="Suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Vokabeln durchsuchen" value="${esc(vocab.query)}">
+    h += `<div class="seg" style="margin-top:14px"><button type="button" data-act="vmode" data-m="list" aria-pressed="${mode === 'list'}">Liste (${c.total})</button><button type="button" data-act="vmode" data-m="add" aria-pressed="${mode === 'add'}">Einfügen</button></div>`;
+  }
+  if (mode === 'add') {
+    if (vs.msg) h += `<div class="msg" role="status">${vs.msg}</div>`;
+    h += `<p class="help">Eine Vokabel pro Zeile: <b>spanisch ; deutsch</b>. Als Trenner gehen auch Tab, - , –, — und =. Mehrere Bedeutungen mit Schrägstrich: <i>el tiempo ; das Wetter / die Zeit</i>.</p>
+      <textarea id="imp" rows="12" placeholder="el tiempo ; das Wetter / die Zeit&#10;la canción ; das Lied&#10;viajar ; reisen" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Vokabeln zum Einfügen">${esc(vs.text)}</textarea>
+      <button type="button" class="btn primary wide" data-act="import">In „${esc(name)}“ einfügen</button>`;
+  } else if (c.total) {
+    h += `<input class="tf search" id="fq" type="search" placeholder="Im Ordner suchen …" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Im Ordner suchen" value="${esc(vs.fquery)}" style="margin-top:14px">
       <div class="legend"><span><i class="dot"></i>neu ${c.new}</span><span><i class="dot learn"></i>am Lernen ${c.learn}</span><span><i class="dot ok"></i>sitzt ${c.ok}</span></div>
       <div id="vlist"></div>`;
-    if (N) {
-      h += `<div class="danger-zone">` + (vocab.confirmAll
-        ? `<div class="confirm"><p><b>Wirklich alle ${N} Vokabeln samt Lernstand löschen?</b> Das lässt sich nur mit einem Backup rückgängig machen.</p>
-            <div class="row2"><button type="button" class="btn danger" data-act="delall2">Ja, alle löschen</button><button type="button" class="btn" data-act="delall0">Abbrechen</button></div></div>`
-        : `<button type="button" class="btn wide" data-act="delall" style="color:var(--bad)">Alle löschen</button>`) + `</div>`;
-    }
+  } else {
+    h += `<p class="help center" style="margin-top:20px">Der Ordner ist noch leer. Tippe auf „Einfügen“.</p>`;
+  }
+  if (!loose) {
+    h += `<div class="danger-zone">` + (vs.confirm === 'folder'
+      ? `<div class="confirm"><p><b>Ordner „${esc(name)}“ mit ${c.total === 1 ? '1 Vokabel' : c.total + ' Vokabeln'} löschen?</b> Das lässt sich nur mit einem Backup rückgängig machen.</p>
+          <div class="row2"><button type="button" class="btn danger" data-act="fdel2">Ja, löschen</button><button type="button" class="btn" data-act="fdel0">Abbrechen</button></div></div>`
+      : `<button type="button" class="btn wide redtext" data-act="fdel">Ordner löschen</button>`) + '</div>';
   }
   v.innerHTML = h + '</div>';
   if (mode === 'list') renderVList();
+  if (vs.renaming) { const i = $('#rn'); if (i) i.focus(); }
 }
 function renderVList() {
   const box = $('#vlist');
   if (!box) return;
-  const q = Core.fold(vocab.query.trim().toLowerCase());
+  const q = Core.fold(vs.fquery.trim().toLowerCase());
   const out = [];
-  state.cards.forEach((c, i) => {
-    if (q && !Core.fold(c.es.toLowerCase()).includes(q) && !Core.fold(c.de.toLowerCase()).includes(q)) return;
-    const st = Core.status(c);
-    if (c.id === vocab.editId) {
-      out.push(`<div class="vedit" data-id="${c.id}">
-        <label for="e-es">Spanisch (Karte ${i + 1})</label><input class="tf" id="e-es" lang="es" autocapitalize="off" autocorrect="off" spellcheck="false" value="${esc(c.es)}">
-        <label for="e-de">Deutsch</label><input class="tf" id="e-de" lang="de" autocorrect="off" spellcheck="false" value="${esc(c.de)}">
-        <div class="row2"><button type="button" class="btn primary" data-act="save" data-id="${c.id}">Speichern</button>
-          <button type="button" class="btn bad" data-act="del" data-id="${c.id}">Löschen</button>
-          <button type="button" class="btn" data-act="cancel">Abbrechen</button></div></div>`);
-    } else {
-      out.push(`<button type="button" class="vrow" data-act="edit" data-id="${c.id}"><i class="dot ${st === 'new' ? '' : st}" title="${st === 'new' ? 'neu' : st === 'ok' ? 'sitzt' : 'am Lernen'}"></i><span class="num">${i + 1}</span><span class="txt"><span class="es" lang="es">${esc(c.es)}</span><span class="de" lang="de">${esc(c.de)}</span></span></button>`);
-    }
-  });
-  box.innerHTML = out.length ? out.join('') : `<p class="muted center">${q ? 'Nichts gefunden.' : 'Noch keine Vokabeln.'}</p>`;
+  let n = 0;
+  for (const c of state.cards) {
+    if (Core.folderKey(c) !== vs.folder) continue;
+    n++;
+    if (q && !Core.fold(c.es.toLowerCase()).includes(q) && !Core.fold(c.de.toLowerCase()).includes(q)) continue;
+    out.push(c.id === vs.editId ? veditHTML(c) : vrowHTML(c, n, false));
+  }
+  box.innerHTML = out.length ? out.join('') : `<p class="muted center">Nichts gefunden.</p>`;
 }
+function rerenderList() { if (vs.folder === null) renderVBody(); else renderVList(); }
 function doImport() {
+  const key = vs.folder;
+  if (!key) return;
   const ta = $('#imp');
-  const text = ta ? ta.value : vocab.text;
-  if (!text.trim()) { vocab.msg = 'Das Feld ist leer. Füge zuerst deine Vokabeln ein.'; renderVocab(); return; }
+  const text = ta ? ta.value : vs.text;
+  if (!text.trim()) { vs.msg = 'Das Feld ist leer. Füge zuerst deine Vokabeln ein.'; renderVocab(); return; }
   const res = Core.parseImport(text, state.cards);
-  Core.addCards(state, res.added);
+  Core.addCards(state, res.added, key);
   reindex();
   save();
-  vocab.text = res.bad.join('\n');
+  vs.text = res.bad.join('\n');
   let m = `<b>${res.added.length} neu, ${res.dup} doppelt übersprungen, ${res.bad.length} nicht erkannt.</b>`;
-  if (res.bad.length) m += `<br>Die nicht erkannten Zeilen stehen noch im Feld. Korrigiere sie (z.&nbsp;B. <i>spanisch ; deutsch</i>) und tippe nochmal auf „Hinzufügen“.`;
-  m += `<br>Insgesamt jetzt ${state.cards.length} Vokabeln.`;
-  vocab.msg = m;
-  renderTop();
+  if (res.dup) m += `<br>Doppelte gibt es schon (in diesem oder einem anderen Ordner) – sie werden nicht nochmal angelegt.`;
+  if (res.bad.length) m += `<br>Die nicht erkannten Zeilen stehen noch im Feld. Korrigiere sie (z.&nbsp;B. <i>spanisch ; deutsch</i>) und tippe nochmal auf „Einfügen“.`;
+  m += `<br>Im Ordner sind jetzt ${Core.counts(state, key).total} Vokabeln.`;
+  vs.msg = m;
   renderVocab();
   views.vocab.scrollTop = 0;
 }
@@ -1191,18 +1308,22 @@ function saveEdit(id) {
   const es = Core.collapse($('#e-es').value), de = Core.collapse($('#e-de').value);
   if (!es || !de) { toast('Bitte beide Felder ausfüllen.'); return; }
   c.es = es; c.de = de;
-  vocab.editId = null;
+  const sel = $('#e-f');
+  if (sel) { const f = +sel.value; if (f > 0 && state.folders.some(x => x.id === f)) c.f = f; }
+  vs.editId = null;
   save();
-  renderVList();
+  renderVocab();
 }
 function deleteCard(id) {
   const idx = state.cards.findIndex(c => c.id === id);
   if (idx < 0) return;
   const [c] = state.cards.splice(idx, 1);
-  vocab.editId = null;
-  reindex(); save(); renderTop(); renderVocab();
+  vs.editId = null;
+  Core.cleanupRefs(state);
+  reindex(); save(); renderVocab();
   toast('Gelöscht: ' + c.es, 'Rückgängig', () => {
     if (byId.has(c.id)) return;
+    if (c.f && !state.folders.some(f => f.id === c.f)) c.f = null;
     state.cards.splice(Math.min(idx, state.cards.length), 0, c);
     reindex(); save(); render();
   });
@@ -1212,36 +1333,77 @@ views.vocab.addEventListener('click', e => {
   if (!b) return;
   const id = +b.dataset.id;
   switch (b.dataset.act) {
-    case 'vmode': vocab.mode = b.dataset.m; vocab.confirmAll = false; if (vocab.mode === 'list') vocab.msg = null; renderVocab(); break;
+    case 'nf-open': vs.newOpen = true; vs.newName = ''; vs.err = null; vs.confirm = null; renderVocab(); break;
+    case 'nf-cancel': vs.newOpen = false; vs.err = null; renderVocab(); break;
+    case 'nf-create': {
+      const r = Core.addFolder(state, $('#nf') ? $('#nf').value : vs.newName);
+      if (r.error) { vs.err = r.error; vs.newName = $('#nf') ? $('#nf').value : ''; renderVocab(); break; }
+      save();
+      vs.newOpen = false; vs.newName = ''; vs.query = '';
+      vs.folder = r.folder.id; resetFolderUI(); vs.mode = 'add';
+      renderVocab(); views.vocab.scrollTop = 0;
+      break;
+    }
+    case 'open': vs.folder = +b.dataset.f; resetFolderUI(); renderVocab(); views.vocab.scrollTop = 0; break;
+    case 'back': vs.folder = null; resetFolderUI(); renderVocab(); views.vocab.scrollTop = 0; break;
+    case 'vmode': vs.mode = b.dataset.m; vs.editId = null; vs.confirm = null; if (vs.mode === 'list') vs.msg = null; renderVocab(); break;
     case 'import': doImport(); break;
-    case 'edit': vocab.editId = id; renderVList(); break;
-    case 'cancel': vocab.editId = null; renderVList(); break;
+    case 'edit': vs.editId = id; rerenderList(); break;
+    case 'cancel': vs.editId = null; rerenderList(); break;
     case 'save': saveEdit(id); break;
     case 'del': deleteCard(id); break;
-    case 'delall': vocab.confirmAll = true; renderVocab(); break;
-    case 'delall0': vocab.confirmAll = false; renderVocab(); break;
+    case 'rn-open': vs.renaming = true; vs.err = null; renderVocab(); break;
+    case 'rn-cancel': vs.renaming = false; vs.err = null; renderVocab(); break;
+    case 'rn-save': {
+      const r = Core.renameFolder(state, vs.folder, $('#rn') ? $('#rn').value : '');
+      if (r.error) { vs.err = r.error; renderVocab(); break; }
+      vs.renaming = false; vs.err = null; save(); renderVocab();
+      break;
+    }
+    case 'fdel': vs.confirm = 'folder'; renderVocab(); break;
+    case 'fdel0': vs.confirm = null; renderVocab(); break;
+    case 'fdel2': {
+      const name = folderName(vs.folder);
+      Core.deleteFolder(state, vs.folder);
+      reindex(); save();
+      vs.folder = null; resetFolderUI(); renderVocab(); views.vocab.scrollTop = 0;
+      toast('Ordner „' + name + '“ gelöscht.');
+      break;
+    }
+    case 'moveall': {
+      const to = +($('#mv') ? $('#mv').value : 0);
+      const n = Core.moveAll(state, 0, to);
+      if (!n) break;
+      save();
+      vs.folder = to; resetFolderUI(); renderVocab();
+      toast(n + ' Vokabeln verschoben.');
+      break;
+    }
+    case 'delall': vs.confirm = 'all'; renderVocab(); break;
+    case 'delall0': vs.confirm = null; renderVocab(); break;
     case 'delall2':
-      state.cards = []; state.session = null; state.test = null; state.lastResult = null; state.testResult = null;
-      vocab.confirmAll = false; vocab.editId = null; vocab.query = ''; vocab.mode = 'add'; vocab.msg = null;
-      reindex(); save(); renderTop(); renderVocab();
-      toast('Alle Vokabeln wurden gelöscht.');
+      state.cards = []; state.folders = []; state.session = null; state.test = null; state.testResult = null; state.sheet = null;
+      state.settings.selLearn = []; state.settings.selTest = [];
+      ui.round = null; ui.learnMode = null;
+      vs.folder = null; vs.query = ''; resetFolderUI(); vs.newOpen = false;
+      reindex(); save(); renderVocab();
+      toast('Alles wurde gelöscht.');
       break;
   }
 });
 views.vocab.addEventListener('input', e => {
-  if (e.target.id === 'imp') vocab.text = e.target.value;
-  if (e.target.id === 'vsearch') {
-    vocab.query = e.target.value;
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(renderVList, 120);
-  }
+  const id = e.target.id;
+  if (id === 'imp') vs.text = e.target.value;
+  else if (id === 'nf') vs.newName = e.target.value;
+  else if (id === 'vq') { vs.query = e.target.value; vs.editId = null; clearTimeout(searchTimer); searchTimer = setTimeout(renderVBody, 120); }
+  else if (id === 'fq') { vs.fquery = e.target.value; vs.editId = null; clearTimeout(searchTimer); searchTimer = setTimeout(renderVList, 120); }
 });
 views.vocab.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && (e.target.id === 'e-es' || e.target.id === 'e-de')) {
-    e.preventDefault();
-    const box = e.target.closest('.vedit');
-    if (box) saveEdit(+box.dataset.id);
-  }
+  if (e.key !== 'Enter') return;
+  const id = e.target.id;
+  if (id === 'e-es' || id === 'e-de') { e.preventDefault(); const box = e.target.closest('.vedit'); if (box) saveEdit(+box.dataset.id); }
+  else if (id === 'nf') { e.preventDefault(); const b = $('[data-act="nf-create"]'); if (b) b.click(); }
+  else if (id === 'rn') { e.preventDefault(); const b = $('[data-act="rn-save"]'); if (b) b.click(); }
 });
 
 /* ---------- Einstellungen & Backup ---------- */
@@ -1288,20 +1450,13 @@ function renderSettings() {
   const v = views.settings;
   resetView(v);
   const s = state.settings;
-  const seg = state.settings && Core.NEW_OPTIONS.map(n => `<button type="button" data-act="newper" data-n="${n}" aria-pressed="${s.newPerDay === n}">${n}</button>`).join('');
-  const opt = (d, label) => `<button type="button" class="opt" data-act="dir" data-d="${d}" aria-pressed="${s.direction === d}"><span>${label}</span>${ICON.check}</button>`;
-  let h = `<div class="wrap">
-    <h2 class="h">Tägliche Einheit</h2>
-    <div class="flabel">Neue Karten pro Tag</div>
-    <div class="seg">${seg}</div>
-    <div class="flabel">Richtung</div>
+  const opt = (d, label) => `<button type="button" class="opt" data-act="dir" data-d="${d}" aria-pressed="${s.direction === d}"><span>${label}</span>${ICON.ok}</button>`;
+  const thm = (t, label) => `<button type="button" class="opt" data-act="theme" data-t="${t}" aria-pressed="${s.theme === t}"><span>${label}</span>${ICON.ok}</button>`;
+  let h = lbar('<h1 class="ttl">Einstellungen</h1>', '') + `<div class="wrap">
+    <div class="flabel">Richtung beim Lernen und im Test</div>
     <div class="opts">${opt('es-de', 'Spanisch → Deutsch')}${opt('de-es', 'Deutsch → Spanisch')}${opt('mixed', 'Gemischt')}</div>
-    <h2 class="h">Tippmodus</h2>
-    <p class="help">Du schreibst das spanische Wort selbst – wie in der Schularbeit. Groß-/Kleinschreibung und fehlende Akzente zählen nicht als Fehler.</p>
-    <div>
-      <label class="swrow"><span>In der täglichen Einheit</span><input type="checkbox" class="switch" id="sw-daily" ${s.typeDaily ? 'checked' : ''}></label>
-      <label class="swrow"><span>Im Test</span><input type="checkbox" class="switch" id="sw-test" ${s.typeTest ? 'checked' : ''}></label>
-    </div>
+    <div class="flabel" style="margin-top:24px">Aussehen</div>
+    <div class="opts">${thm('dark', 'Schwarz')}${thm('light', 'Hell')}${thm('auto', 'Wie am iPhone eingestellt')}</div>
     <h2 class="h">Backup</h2>
     <p class="help">iOS kann Website-Daten löschen. Kopiere deinen Lernstand ab und zu und sichere ihn in der Notizen-App.</p>
     <button type="button" class="btn primary wide" data-act="bk-copy">Backup kopieren</button>`;
@@ -1318,9 +1473,9 @@ function renderSettings() {
     if (bk.error) h += `<p class="err">${esc(bk.error)}</p>`;
     if (bk.preview) {
       const p = bk.preview;
-      h += `<div class="preview"><b>${p.count} Vokabeln, Tag ${p.days}</b>
+      h += `<div class="preview"><b>${p.count} Vokabeln in ${p.folders === 1 ? '1 Ordner' : p.folders + ' Ordnern'}</b>
         ${p.created ? `<div class="muted small">Backup vom ${esc(fmtDateTime(p.created))}</div>` : ''}
-        <p class="small">Dein aktueller Stand auf diesem Gerät (${state.cards.length} Vokabeln, Tag ${state.stats.days}) wird dabei ersetzt.</p>
+        <p class="small">Dein aktueller Stand auf diesem Gerät (${state.cards.length} Vokabeln) wird dabei ersetzt.</p>
         <div class="row2"><button type="button" class="btn primary" data-act="bk-apply">Wiederherstellen</button><button type="button" class="btn" data-act="bk-cancel">Abbrechen</button></div></div>`;
     }
     h += `</div>`;
@@ -1335,8 +1490,8 @@ views.settings.addEventListener('click', e => {
   const b = e.target.closest('[data-act]');
   if (!b) return;
   switch (b.dataset.act) {
-    case 'newper': state.settings.newPerDay = +b.dataset.n; save(); renderSettings(); break;
     case 'dir': state.settings.direction = b.dataset.d; save(); renderSettings(); break;
+    case 'theme': state.settings.theme = b.dataset.t; save(); applyTheme(); renderSettings(); break;
     case 'bk-copy': copyBackup(); break;
     case 'bk-select': {
       const ta = $('#bk-manual');
@@ -1360,17 +1515,15 @@ views.settings.addEventListener('click', e => {
       state.rev = oldRev;
       reindex();
       save();
+      applyTheme();
       bk.open = false; bk.preview = null; bk.error = null; bk.text = ''; bk.manual = null;
-      vocab.mode = null; vocab.query = ''; vocab.editId = null; vocab.msg = null;
-      renderTop(); renderSettings();
-      toast('Backup wiederhergestellt: ' + state.cards.length + ' Vokabeln, Tag ' + state.stats.days + '.');
+      ui.round = null; ui.learnMode = null;
+      vs.folder = null; vs.query = ''; vs.newOpen = false; resetFolderUI();
+      renderSettings();
+      toast('Backup wiederhergestellt: ' + state.cards.length + ' Vokabeln.');
       break;
     }
   }
-});
-views.settings.addEventListener('change', e => {
-  if (e.target.id === 'sw-daily') { state.settings.typeDaily = e.target.checked; save(); }
-  if (e.target.id === 'sw-test') { state.settings.typeTest = e.target.checked; save(); }
 });
 views.settings.addEventListener('input', e => { if (e.target.id === 'bk-text') { bk.text = e.target.value; } });
 
@@ -1396,6 +1549,8 @@ async function boot() {
   try { raw = await Store.load(); } catch (e) { raw = null; }
   try { state = Core.normalize(raw); } catch (e) { state = Core.defaultState(); }
   reindex();
+  applyTheme();
+  try { if (DARKQ) { if (DARKQ.addEventListener) DARKQ.addEventListener('change', applyTheme); else if (DARKQ.addListener) DARKQ.addListener(applyTheme); } } catch (e) {}
   show('learn');
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) {}
   try {
